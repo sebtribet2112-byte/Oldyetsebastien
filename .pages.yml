@@ -1,0 +1,89 @@
+media:
+  - name: audio
+    label: "Fichiers audio (mp3)"
+    input: audio
+    output: audio
+  - name: images
+    label: "Images"
+    input: images
+    output: images
+  - name: documents
+    label: "Documents (PDF)"
+    input: documents
+    output: documents
+
+content:
+  - name: chansons
+    label: "🎵 Chansons"
+    type: file
+    path: data/chansons.json
+    format: json
+    list: true
+    fields:
+      - name: titre
+        label: "Titre de la chanson"
+        type: string
+        required: true
+      - name: audio
+        label: "Fichier audio (mp3)"
+        type: file
+        required: true
+        options:
+          media: audio
+      - name: paroles
+        label: "Paroles"
+        description: "Collez les paroles complètes, une ligne par vers."
+        type: text
+
+  - name: livres
+    label: "📚 Livres"
+    type: file
+    path: data/livres.json
+    format: json
+    list: true
+    fields:
+      - name: titre
+        label: "Titre du livre"
+        type: string
+        required: true
+      - name: sous_titre
+        label: "Sous-titre"
+        type: string
+      - name: resume
+        label: "Résumé (optionnel, affiché sous le bouton Lire)"
+        type: text
+      - name: pdf
+        label: "Fichier PDF du livre"
+        description: "Les livres actuels (livre1.pdf à livre5.pdf) sont à la racine du dépôt : laissez leur nom tel quel. Un nouveau PDF téléversé ici ira dans le dossier documents/."
+        type: file
+        required: true
+        options:
+          media: documents
+
+  - name: actualites
+    label: "📰 Actualités"
+    type: file
+    path: data/actualites.json
+    format: json
+    list: true
+    fields:
+      - name: titre
+        label: "Titre"
+        type: string
+        required: true
+      - name: date
+        label: "Date"
+        type: date
+        required: true
+      - name: texte
+        label: "Texte"
+        type: text
+      - name: image
+        label: "Image (optionnel)"
+        type: image
+        options:
+          media: images
+      - name: publie
+        label: "Publiée"
+        type: boolean
+        default: true
