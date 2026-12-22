@@ -1,0 +1,93 @@
+PAGES CMS POUR OLDYETSEBASTIEN.FR — MODE D'EMPLOI
+==================================================
+
+Ce paquet ajoute une interface simple pour modifier les chansons,
+les livres et les actualités de ton site, sans toucher au code.
+Ton site, ton hébergement GitHub Pages et tes autres pages
+(jeux, quiz, accès réservés...) ne changent pas.
+
+CONTENU DU PAQUET
+-----------------
+- .pages.yml          : la configuration des formulaires Pages CMS
+                        (à déposer à la RACINE du dépôt)
+- data/chansons.json  : tes 17 chansons actuelles (titre, mp3, paroles)
+- data/livres.json    : tes 5 livres actuels
+- data/actualites.json: liste vide, prête pour tes actualités
+- galerie.html        : ta galerie, adaptée pour lire data/chansons.json
+                        (même design ; rubriques Musiques, Images et
+                        Documents inchangées)
+- mes-livres.html     : ta page livres, adaptée pour lire data/livres.json
+                        (même design, même lecteur de livres)
+- LISEZ-MOI.txt       : ce fichier (tu peux aussi le déposer, il ne gêne pas)
+
+AVANT DE COMMENCER — GARDE UNE COPIE
+------------------------------------
+Garde une copie de tes anciennes pages galerie.html et mes-livres.html
+(télécharge-les depuis GitHub, ou note que GitHub conserve l'historique :
+chaque fichier a un bouton "History" qui permet de revenir en arrière).
+Si quelque chose ne te plaît pas, tu redéposes les anciennes pages et
+tout redevient comme avant. Les fichiers data/*.json et .pages.yml
+restants ne gênent pas le site.
+
+ÉTAPE 1 — DÉPOSER LES FICHIERS DANS LE DÉPÔT
+--------------------------------------------
+1. Va sur github.com, connecte-toi, ouvre le dépôt Oldyetsebastien.
+2. Clique sur "Add file" puis "Upload files".
+3. Dépose les fichiers en respectant les dossiers :
+   - .pages.yml, galerie.html et mes-livres.html à la racine
+     (galerie.html et mes-livres.html remplaceront les anciennes pages,
+     c'est normal et voulu) ;
+   - le dossier data avec ses 3 fichiers .json
+     (dépose le dossier entier, GitHub garde l'arborescence).
+   Astuce : si le fichier .pages.yml n'apparaît pas dans le sélecteur
+   de fichiers (les fichiers commençant par un point sont parfois cachés),
+   utilise "Add file" > "Create new file", nomme-le .pages.yml et
+   colle son contenu.
+4. En bas de la page, clique sur "Commit changes".
+5. Attends 1 à 2 minutes, puis vérifie ton site :
+   - la galerie affiche toujours tes 17 chansons avec lecteur et paroles ;
+   - la page Mes Livres affiche toujours tes 5 livres.
+   Si une page ne charge pas son contenu, elle retombe automatiquement
+   sur l'ancien affichage : rien n'est cassé.
+
+ÉTAPE 2 — TE CONNECTER À PAGES CMS
+----------------------------------
+1. Va sur https://app.pagescms.org
+2. Clique sur "Sign in with GitHub" et connecte-toi avec ton compte
+   GitHub habituel (sebtribet2112-byte).
+3. Autorise Pages CMS à accéder à ton dépôt Oldyetsebastien
+   (GitHub te demandera de confirmer : c'est toi qui donnes l'accès,
+   et tu peux le retirer quand tu veux dans les réglages GitHub).
+4. Ouvre le dépôt Oldyetsebastien : tu dois voir trois rubriques,
+   🎵 Chansons, 📚 Livres et 📰 Actualités.
+
+ÉTAPE 3 — AJOUTER UNE CHANSON (EXEMPLE)
+---------------------------------------
+1. Clique sur 🎵 Chansons : tes 17 chansons sont listées.
+2. Clique sur le bouton pour ajouter une entrée.
+3. Remplis le formulaire :
+   - Titre de la chanson : le vrai titre, tel que tu veux l'afficher ;
+   - Fichier audio : téléverse ton mp3 (il ira dans le dossier audio/) ;
+   - Paroles : colle les paroles complètes, une ligne par vers.
+4. Clique sur "Save" (Enregistrer).
+5. Attends 1 à 2 minutes : la chanson apparaît dans la galerie du site,
+   avec le lecteur et les paroles en dessous, comme les autres.
+
+Même principe pour un livre (📚 Livres : titre, sous-titre, résumé
+optionnel, PDF) et pour une actualité (📰 Actualités : titre, date,
+texte, image optionnelle). Attention : les actualités sont prêtes dans
+Pages CMS, mais aucune page du site ne les affiche encore — il faudra
+ajouter un bloc "Actualités" sur une page pour les montrer aux visiteurs.
+
+BON À SAVOIR
+------------
+- Chaque enregistrement dans Pages CMS crée un commit dans ton dépôt :
+  tout est tracé et réversible via l'historique GitHub.
+- Ne renomme pas les fichiers data/*.json ni .pages.yml.
+- Les anciens fichiers paroles/*.txt et audio/*.mp3 restent en place :
+  ils servent de secours si data/chansons.json est absent, et tes
+  paroles d'origine y sont conservées telles quelles.
+- Pour changer le design d'une page ou ajouter un jeu, ça reste du code :
+  Pages CMS sert au contenu qui se répète (chansons, livres, actualités).
+- Pages CMS est gratuit pour ton usage. Si tu arrêtes de l'utiliser,
+  ton site continue de fonctionner normalement.

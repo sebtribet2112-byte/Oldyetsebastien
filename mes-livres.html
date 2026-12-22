@@ -108,6 +108,7 @@ display: inline-flex; align-items: center; gap: 8px;
 transition: background 0.2s, transform 0.2s;
 }
 .btn-lire:hover { background: #1b4332; transform: translateY(-1px); }
+.livre-resume { margin-top: 14px; font-size: 14px; line-height: 1.7; color: var(--texte-doux); }
 .livre-note {
 margin-top: 12px;
 font-size: 11px; color: #aaa; font-style: italic; text-align: center;
@@ -203,81 +204,7 @@ transition: width 0.2s ease;
 <p>J'espère que vous saurez regarder au-delà de ces imperfections pour recevoir ce que j'ai vraiment à vous transmettre.<br>Merci de votre bienveillance,<br><strong>Sébastien</strong></p>
 </div>
 
-<div class="livre-card">
-<div class="livre-header">
-<div class="livre-num">📖</div>
-<div>
-<div class="livre-title">Livre 1</div>
-<div class="livre-sub">Les aventures d'Oldy et Sébastien</div>
-</div>
-</div>
-<div class="livre-preview">
-<div class="livre-preview-icon">📖</div>
-<button class="btn-lire" onclick="ouvrirLivre('livre1.pdf','Livre 1')">▶ Lire ce livre</button>
-</div>
-<p class="livre-note">🔒 Lecture en ligne uniquement · © TRIBET Sébastien 2026</p>
-</div>
-
-<div class="livre-card">
-<div class="livre-header">
-<div class="livre-num">📖</div>
-<div>
-<div class="livre-title">Livre 2</div>
-<div class="livre-sub">Les aventures d'Oldy et Sébastien</div>
-</div>
-</div>
-<div class="livre-preview">
-<div class="livre-preview-icon">📖</div>
-<button class="btn-lire" onclick="ouvrirLivre('livre2.pdf','Livre 2')">▶ Lire ce livre</button>
-</div>
-<p class="livre-note">🔒 Lecture en ligne uniquement · © TRIBET Sébastien 2026</p>
-</div>
-
-<div class="livre-card">
-<div class="livre-header">
-<div class="livre-num">📖</div>
-<div>
-<div class="livre-title">Livre 3</div>
-<div class="livre-sub">Les aventures d'Oldy et Sébastien</div>
-</div>
-</div>
-<div class="livre-preview">
-<div class="livre-preview-icon">📖</div>
-<button class="btn-lire" onclick="ouvrirLivre('livre3.pdf','Livre 3')">▶ Lire ce livre</button>
-</div>
-<p class="livre-note">🔒 Lecture en ligne uniquement · © TRIBET Sébastien 2026</p>
-</div>
-
-<div class="livre-card">
-<div class="livre-header">
-<div class="livre-num">📖</div>
-<div>
-<div class="livre-title">Livre 4</div>
-<div class="livre-sub">Les aventures d'Oldy et Sébastien</div>
-</div>
-</div>
-<div class="livre-preview">
-<div class="livre-preview-icon">📖</div>
-<button class="btn-lire" onclick="ouvrirLivre('livre4.pdf','Livre 4')">▶ Lire ce livre</button>
-</div>
-<p class="livre-note">🔒 Lecture en ligne uniquement · © TRIBET Sébastien 2026</p>
-</div>
-
-<div class="livre-card">
-<div class="livre-header">
-<div class="livre-num">📖</div>
-<div>
-<div class="livre-title">Reconnaître l'invisible</div>
-<div class="livre-sub">Comprendre et repérer la dépression chez l'autre</div>
-</div>
-</div>
-<div class="livre-preview">
-<div class="livre-preview-icon">📖</div>
-<button class="btn-lire" onclick="ouvrirLivre('livre5.pdf','Reconnaître l\'invisible')">▶ Lire ce livre</button>
-</div>
-<p class="livre-note">🔒 Lecture en ligne uniquement · © TRIBET Sébastien 2026</p>
-</div>
-
+<div id="livresList"><p style="text-align:center;color:var(--texte-doux)">Chargement des livres…</p></div>
 </div>
 
 <footer>
@@ -442,6 +369,85 @@ document.addEventListener('keydown', (e) => {
   if (e.key === 'ArrowLeft' && pageFlipInstance) pageFlipInstance.flipPrev();
   if (e.key === 'Escape') fermerLivre();
 });
+
+// Livres gérés depuis Pages CMS (data/livres.json).
+// Si le fichier est absent ou illisible, repli sur la liste ci-dessous.
+const LIVRES_REPLI = [
+  { titre: "Livre 1", sous_titre: "Les aventures d'Oldy et Sébastien", resume: "", pdf: "livre1.pdf" },
+  { titre: "Livre 2", sous_titre: "Les aventures d'Oldy et Sébastien", resume: "", pdf: "livre2.pdf" },
+  { titre: "Livre 3", sous_titre: "Les aventures d'Oldy et Sébastien", resume: "", pdf: "livre3.pdf" },
+  { titre: "Livre 4", sous_titre: "Les aventures d'Oldy et Sébastien", resume: "", pdf: "livre4.pdf" },
+  { titre: "Reconnaître l'invisible", sous_titre: "Comprendre et repérer la dépression chez l'autre", resume: "", pdf: "livre5.pdf" }
+];
+
+function renderLivres(livres){
+  const list = document.getElementById('livresList');
+  list.innerHTML = "";
+  livres.forEach(livre => {
+    const card = document.createElement('div');
+    card.className = 'livre-card';
+
+    const header = document.createElement('div');
+    header.className = 'livre-header';
+    const num = document.createElement('div');
+    num.className = 'livre-num';
+    num.textContent = '📖';
+    const titles = document.createElement('div');
+    const title = document.createElement('div');
+    title.className = 'livre-title';
+    title.textContent = livre.titre || "";
+    titles.appendChild(title);
+    if (livre.sous_titre){
+      const sub = document.createElement('div');
+      sub.className = 'livre-sub';
+      sub.textContent = livre.sous_titre;
+      titles.appendChild(sub);
+    }
+    header.appendChild(num);
+    header.appendChild(titles);
+    card.appendChild(header);
+
+    const preview = document.createElement('div');
+    preview.className = 'livre-preview';
+    const icon = document.createElement('div');
+    icon.className = 'livre-preview-icon';
+    icon.textContent = '📖';
+    const btn = document.createElement('button');
+    btn.className = 'btn-lire';
+    btn.textContent = '▶ Lire ce livre';
+    btn.addEventListener('click', () => ouvrirLivre(livre.pdf, livre.titre));
+    preview.appendChild(icon);
+    preview.appendChild(btn);
+    card.appendChild(preview);
+
+    if (livre.resume && livre.resume.trim()){
+      const resume = document.createElement('p');
+      resume.className = 'livre-resume';
+      resume.textContent = livre.resume;
+      card.appendChild(resume);
+    }
+
+    const note = document.createElement('p');
+    note.className = 'livre-note';
+    note.textContent = '🔒 Lecture en ligne uniquement · © TRIBET Sébastien 2026';
+    card.appendChild(note);
+
+    list.appendChild(card);
+  });
+}
+
+async function initLivres(){
+  try {
+    const res = await fetch('data/livres.json');
+    if (!res.ok) throw new Error('livres.json introuvable');
+    const livres = await res.json();
+    if (!Array.isArray(livres) || livres.length === 0) throw new Error('format inattendu');
+    renderLivres(livres);
+  } catch(e){
+    renderLivres(LIVRES_REPLI);
+  }
+}
+initLivres();
 </script>
 </body>
 </html>

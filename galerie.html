@@ -264,6 +264,67 @@ function attachLyrics(container, audioEl, lyrics){
   });
 }
 
+
+// Affiche une chanson (titre, lecteur audio, paroles en dessous)
+function renderTrack(container, titre, audioSrc, lyrics){
+  const div = document.createElement('div');
+  div.className = 'track';
+  const name = document.createElement('div');
+  name.className = 'name';
+  name.textContent = titre;
+  div.appendChild(name);
+  const audioEl = document.createElement('audio');
+  audioEl.controls = true;
+  audioEl.src = audioSrc;
+  div.appendChild(audioEl);
+  container.appendChild(div);
+  attachLyrics(div, audioEl, lyrics);
+}
+
+// Charge les chansons depuis data/chansons.json (modifiable dans Pages CMS).
+// Si le fichier est absent ou illisible, repli sur l'ancien fonctionnement :
+// liste des fichiers du dossier audio/ via l'API GitHub + paroles/*.txt.
+async function initChansons(){
+  const aDiv = document.getElementById('audioList');
+  try {
+    const res = await fetch('data/chansons.json');
+    if (!res.ok) throw new Error('chansons.json introuvable');
+    const chansons = await res.json();
+    if (!Array.isArray(chansons)) throw new Error('format inattendu');
+    if (chansons.length === 0){
+      aDiv.innerHTML = "<em>Aucun fichier audio pour l'instant.</em>";
+      return;
+    }
+    aDiv.innerHTML = "";
+    for (const c of chansons){
+      const lyrics = (c.paroles && c.paroles.trim())
+        ? { type: "plain", lines: c.paroles.split(/\r?\n/) }
+        : null;
+      renderTrack(aDiv, c.titre || "", encodeURI(c.audio || ""), lyrics);
+    }
+  } catch(e){
+    // Repli : ancien affichage automatique depuis le dépôt GitHub
+    const audios = await listFolder("audio");
+    if (audios.length === 0){
+      aDiv.innerHTML = "<em>Aucun fichier audio pour l'instant.</em>";
+    } else {
+      aDiv.innerHTML = "";
+      for (const f of audios){
+        const div = document.createElement('div');
+        div.className = 'track';
+        div.innerHTML = `
+          <div class="name">${f.name}</div>
+          <audio controls src="${RAW_BASE}audio/${encodeURIComponent(f.name)}"></audio>
+        `;
+        aDiv.appendChild(div);
+        const audioEl = div.querySelector('audio');
+        const lyricsData = await fetchLyrics(f.name);
+        attachLyrics(div, audioEl, lyricsData);
+      }
+    }
+  }
+}
+
 async function initGalerie(){
   // Musiques
   const musiques = await listFolder("musiques");
@@ -287,27 +348,8 @@ async function initGalerie(){
     }
   }
 
-  // Audio
-  const audios = await listFolder("audio");
-  const aDiv = document.getElementById('audioList');
-  if (audios.length === 0){
-    aDiv.innerHTML = "<em>Aucun fichier audio pour l'instant.</em>";
-  } else {
-    aDiv.innerHTML = "";
-    for (const f of audios){
-      const div = document.createElement('div');
-      div.className = 'track';
-      div.innerHTML = `
-        <div class="name">${f.name}</div>
-        <audio controls src="${RAW_BASE}audio/${encodeURIComponent(f.name)}"></audio>
-      `;
-      aDiv.appendChild(div);
-
-      const audioEl = div.querySelector('audio');
-      const lyricsData = await fetchLyrics(f.name);
-      attachLyrics(div, audioEl, lyricsData);
-    }
-  }
+  // Audio : chansons gérées depuis Pages CMS (data/chansons.json)
+  await initChansons();
 
   // Images
   const images = await listFolder("images");
