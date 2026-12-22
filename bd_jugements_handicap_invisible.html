@@ -3,185 +3,252 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Rendons visible l'invisible — Les Jugements | Oldy et Sébastien</title>
-<meta name="description" content="Ne juge pas ce que tu ne vois pas : 4 histoires en bande dessinée sur les jugements que vivent les personnes en situation de handicap invisible, avec Oldy et Sébastien.">
+<title>Ne juge pas ce que tu ne vois pas — Album BD | Oldy &amp; Sébastien</title>
+<meta name="description" content="Album BD en 12 pages : 4 histoires sur les jugements que vivent les personnes en situation de handicap invisible, avec Oldy et Sébastien. Tout public.">
 <style>
 :root{
-  --navy:#101d38; --navy2:#1b2c52; --orange:#f07d12; --orange-dark:#c25e04;
-  --cream:#fff7e6; --paper:#fffdf7; --teal:#0e7c9c; --green:#2d6a4f;
-  --ink:#1c2434; --muted:#4c5568;
-  --radius:18px; --shadow:6px 6px 0 var(--navy);
+  --navy:#12263a; --navy2:#1d3a57; --orange:#f58220; --orange-dark:#b85a08;
+  --cream:#fefae0; --paper:#fffdf4; --ink:#1c2434; --muted:#45536a;
+  --blue:#1d4e89; --blue-bg:#eaf1fb; --red:#b3261e; --red-bg:#fdecea;
+  --green:#1e6b4a; --green-bg:#e7f4ec; --teal:#0b5e73;
+  --radius:18px; --shadow:6px 6px 0 var(--navy); --header-h:64px;
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
 body{margin:0;background:var(--cream);color:var(--ink);
   font-family:"Segoe UI",system-ui,-apple-system,Roboto,"Helvetica Neue",Arial,sans-serif;
   font-size:18px;line-height:1.55}
-h1,h2,h3{font-family:"Arial Black","Segoe UI",system-ui,sans-serif;letter-spacing:.01em}
+h1,h2,h3{font-family:"Arial Black","Segoe UI",system-ui,sans-serif;letter-spacing:.01em;line-height:1.15}
 a{color:var(--teal)}
 :focus-visible{outline:3px solid var(--orange);outline-offset:3px;border-radius:6px}
-.skip{position:absolute;left:-9999px;top:0;background:var(--navy);color:#fff;padding:.7rem 1.1rem;z-index:99;border-radius:0 0 12px 0}
+.skip{position:absolute;left:-9999px;top:0;background:var(--navy);color:#fff;
+  padding:.7rem 1.1rem;z-index:200;border-radius:0 0 12px 0;font-weight:700}
 .skip:focus{left:0}
-#progress{position:fixed;top:0;left:0;height:6px;width:0;background:linear-gradient(90deg,var(--orange),#ffb703);z-index:60}
-header.site{background:var(--navy);color:#fff;padding:1rem clamp(1rem,4vw,3rem);
-  display:flex;flex-wrap:wrap;gap:.6rem 1.4rem;align-items:center;justify-content:space-between;
-  border-bottom:6px solid var(--orange)}
-.brand{font-family:"Arial Black",sans-serif;font-size:1.5rem;color:var(--orange);text-decoration:none;line-height:1.1}
-.brand small{display:block;font-family:"Segoe UI",sans-serif;font-weight:700;font-size:.72rem;letter-spacing:.22em;color:#fff}
+
+/* ---------- En-tête ---------- */
+header.site{position:sticky;top:0;z-index:100;background:var(--navy);color:#fff;
+  min-height:var(--header-h);padding:.55rem clamp(1rem,4vw,2.5rem);
+  display:flex;flex-wrap:wrap;gap:.4rem 1.4rem;align-items:center;justify-content:space-between;
+  border-bottom:5px solid var(--orange)}
+.brand{font-family:"Arial Black",sans-serif;font-size:1.25rem;color:var(--orange);
+  text-decoration:none;line-height:1.1}
+.brand small{display:block;font-family:"Segoe UI",sans-serif;font-weight:700;
+  font-size:.66rem;letter-spacing:.22em;color:#fff}
 nav.site a{color:#fff;text-decoration:none;font-weight:700;margin-left:1.1rem}
 nav.site a:hover{text-decoration:underline;text-underline-offset:4px}
-.wrap{max-width:1120px;margin:0 auto;padding:0 clamp(1rem,4vw,2rem) 4rem}
-.hero{text-align:center;padding:3.2rem 0 1.6rem}
-.hero .kicker{display:inline-block;background:var(--teal);color:#fff;font-weight:800;
-  padding:.35rem 1.1rem;border-radius:999px;border:3px solid var(--navy);box-shadow:4px 4px 0 var(--navy)}
-.hero h1{font-size:clamp(2.2rem,6.5vw,4.3rem);line-height:1.05;margin:1.1rem 0 .8rem;color:var(--navy);text-transform:uppercase}
-.hero h1 .hl{color:var(--orange-dark)}
-.hero p.lead{max-width:720px;margin:0 auto;font-size:1.15rem;color:var(--muted)}
-.hero .oldy-hero{width:min(300px,70vw);margin:1.4rem auto 0;display:block}
-.versus{display:grid;grid-template-columns:1fr 1fr;gap:1.2rem;margin:2.2rem 0}
-.versus article{background:var(--paper);border:3px solid var(--navy);border-radius:var(--radius);padding:1.3rem 1.4rem;box-shadow:var(--shadow)}
-.versus h2{margin:.1rem 0 .6rem;font-size:1.25rem;color:var(--navy)}
+
+/* ---------- Barre de progression + outils lecteur ---------- */
+#progress-track{position:sticky;top:var(--header-h);z-index:99;height:8px;background:#e7dfc2}
+#progress{height:100%;width:8.33%;background:linear-gradient(90deg,var(--orange),#ffb703);
+  transition:width .35s ease}
+.toolbar{max-width:1180px;margin:0 auto;padding:.8rem clamp(1rem,4vw,2rem) 0;
+  display:flex;flex-wrap:wrap;gap:.6rem;align-items:center;justify-content:space-between}
+.toolbar .group{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center}
+#page-counter{font-weight:800;color:var(--navy);background:var(--paper);
+  border:2.5px solid var(--navy);border-radius:999px;padding:.35rem 1rem}
+button.tool,button.action,button.nav-btn,.actions a,.actions button{
+  font:inherit;font-weight:800;cursor:pointer;border-radius:999px;text-decoration:none;
+  display:inline-block;text-align:center}
+button.tool{background:var(--paper);color:var(--navy);border:2.5px solid var(--navy);
+  padding:.4rem 1.1rem;box-shadow:3px 3px 0 var(--navy)}
+button.tool:hover{background:#fff3d6}
+button.action{background:var(--orange);color:var(--navy);border:3px solid var(--navy);
+  padding:.8rem 1.8rem;box-shadow:4px 4px 0 var(--navy);font-size:1.08rem}
+button.action:hover{background:#ffb703}
+button.action:active,button.tool:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--navy)}
+
+/* ---------- Sommaire (généré en JS) ---------- */
+#sommaire{max-width:1180px;margin:.9rem auto 0;padding:0 clamp(1rem,4vw,2rem)}
+#sommaire .panel{background:var(--navy);color:#fff;border-radius:var(--radius);
+  padding:1.3rem clamp(1.1rem,4vw,2rem);box-shadow:var(--shadow)}
+#sommaire h2{margin:0 0 1rem;color:#ffb703;font-size:1.3rem}
+#sommaire ol{list-style:none;margin:0;padding:0;display:grid;
+  grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:.7rem}
+#sommaire button{width:100%;height:100%;display:flex;gap:.75rem;align-items:center;text-align:left;
+  background:var(--navy2);color:#fff;border:2px solid transparent;border-radius:14px;
+  padding:.75rem .9rem;font:inherit;font-weight:700;cursor:pointer}
+#sommaire button:hover{border-color:var(--orange)}
+#sommaire button[aria-current="page"]{border-color:var(--orange);background:#274a6e}
+#sommaire .num{flex:0 0 auto;width:2rem;height:2rem;border-radius:50%;background:var(--orange);
+  color:var(--navy);font-family:"Arial Black",sans-serif;display:grid;place-items:center;font-size:.95rem}
+
+/* ---------- Pages ---------- */
+main{max-width:1180px;margin:0 auto;padding:1.4rem clamp(1rem,4vw,2rem) 2rem}
+.page{display:none;background:var(--paper);border:3px solid var(--navy);border-radius:22px;
+  box-shadow:var(--shadow);padding:clamp(1.3rem,4vw,2.6rem);animation:pagein .35s ease}
+.page.active{display:block}
+@keyframes pagein{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.page-num{font-weight:800;letter-spacing:.14em;text-transform:uppercase;font-size:.8rem;
+  color:var(--orange-dark);margin:0 0 .4rem}
+.page h2{color:var(--navy);font-size:clamp(1.55rem,4vw,2.3rem);margin:.1rem 0 .8rem}
+.page h2:focus{outline:none}
+.lead{font-size:1.12rem;color:var(--muted);max-width:760px}
+
+/* Couverture */
+.cover{text-align:center;background:linear-gradient(180deg,#fff8dc,var(--paper) 55%)}
+.cover .kicker{display:inline-block;background:var(--navy);color:#ffb703;font-weight:800;
+  padding:.4rem 1.2rem;border-radius:999px;letter-spacing:.06em}
+.cover h1{font-size:clamp(2.1rem,6.5vw,4rem);line-height:1.05;margin:1.1rem 0 .5rem;
+  color:var(--navy);text-transform:uppercase}
+.cover h1 .hl{color:var(--orange-dark)}
+.cover .authors{font-family:"Arial Black",sans-serif;color:var(--navy);font-size:1.25rem;margin:.2rem 0 1.2rem}
+.cover img{display:block;width:100%;height:auto;border:3px solid var(--navy);
+  border-radius:18px;box-shadow:var(--shadow)}
+.cover .meta{font-weight:800;color:var(--navy);margin:1.3rem 0 1.1rem;font-size:1.1rem}
+.cover .hint{color:var(--muted);font-weight:600;margin-top:1rem;font-size:.95rem}
+
+/* Présentation */
+.versus{display:grid;grid-template-columns:1fr 1fr;gap:1.2rem;margin:1.6rem 0}
+.versus article{background:#fff;border:3px solid var(--navy);border-radius:var(--radius);
+  padding:1.2rem 1.4rem;box-shadow:4px 4px 0 var(--navy)}
+.versus h3{margin:.1rem 0 .6rem;font-size:1.2rem;color:var(--navy)}
 .versus .seen{border-top:12px solid var(--teal)}
 .versus .unseen{border-top:12px solid var(--orange)}
 .versus ul{margin:.4rem 0 0;padding-left:1.2rem}
-.sommaire{background:var(--navy);color:#fff;border-radius:var(--radius);padding:1.6rem clamp(1.2rem,4vw,2.2rem);box-shadow:var(--shadow);margin-top:1.6rem}
-.sommaire h2{margin:0 0 1rem;color:#ffb703;font-size:1.4rem}
-.sommaire ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:.9rem}
-.sommaire a{display:flex;gap:.8rem;align-items:flex-start;background:var(--navy2);color:#fff;text-decoration:none;
-  padding:1rem;border-radius:14px;border:2px solid transparent;height:100%}
-.sommaire a:hover{border-color:var(--orange)}
-.sommaire .num{flex:0 0 auto;width:2.1rem;height:2.1rem;border-radius:50%;background:var(--orange);color:var(--navy);
-  font-family:"Arial Black",sans-serif;display:grid;place-items:center}
-.sommaire small{display:block;color:#cfd8ee;font-weight:600}
-.howto{margin:1.6rem 0 0;text-align:center;color:var(--muted);font-weight:600}
-section.story{margin-top:3.6rem;background:var(--paper);border:3px solid var(--navy);border-radius:22px;box-shadow:var(--shadow);overflow:hidden}
-.story-head{display:flex;flex-wrap:wrap;align-items:center;gap:1rem;padding:1.4rem clamp(1.2rem,4vw,2rem) 1rem}
-.story-head .num{width:3.2rem;height:3.2rem;border-radius:50%;background:var(--navy);color:#fff;
-  font-family:"Arial Black",sans-serif;font-size:1.5rem;display:grid;place-items:center;flex:0 0 auto}
-.story-head h2{margin:0;font-size:clamp(1.4rem,3.6vw,2rem);color:var(--navy)}
-.tag{display:inline-block;background:var(--orange);color:var(--navy);font-weight:800;font-size:.8rem;
-  padding:.15rem .7rem;border-radius:999px;text-transform:uppercase;letter-spacing:.06em;vertical-align:middle;margin-left:.5rem}
-.story-head p{flex-basis:100%;margin:.2rem 0 0;color:var(--muted)}
-.panels{display:grid;grid-template-columns:repeat(6,1fr);gap:.9rem;padding:0 clamp(1rem,3vw,1.6rem)}
-.panel{grid-column:span 2;border:3px solid var(--navy);border-radius:14px;overflow:hidden;background:#fff;display:flex;flex-direction:column}
-.panel.wide{grid-column:span 3}
-.scene{position:relative;min-height:215px;padding:.7rem .7rem 0;display:flex;align-items:flex-end;justify-content:center;gap:.4rem;overflow:hidden}
-.scene svg.char{height:148px;width:auto;flex:0 0 auto}
-.scene svg.char.small{height:102px}
-.bg-cafe{background:linear-gradient(#ffe8c7 0 62%,#e8b07d 62% 100%)}
-.bg-street{background:linear-gradient(#cfe9f7 0 58%,#9aa7b8 58% 100%)}
-.bg-bus{background:linear-gradient(#dff3e4 0 60%,#8fb8a2 60% 100%)}
-.bg-office{background:linear-gradient(#f3e2f7 0 60%,#c9a6d6 60% 100%)}
-.props{position:absolute;inset:0;pointer-events:none;font-size:1.7rem}
-.props span{position:absolute}
-.bubble{position:absolute;max-width:64%;background:#fff;border:2.5px solid var(--navy);border-radius:16px;
-  padding:.45rem .7rem;font-weight:700;font-size:.92rem;line-height:1.3;z-index:3}
-.bubble::after{content:"";position:absolute;bottom:-11px;left:26px;border:6px solid transparent;border-top-color:var(--navy);border-bottom:0}
-.bubble.judge{top:.6rem;left:.6rem;color:#b3261e;border-color:#b3261e}
-.bubble.judge::after{border-top-color:#b3261e}
-.bubble.say{top:.6rem;right:.6rem;color:var(--green);border-color:var(--green)}
-.bubble.say::after{left:auto;right:26px;border-top-color:var(--green)}
-.bubble.thought{top:.6rem;left:50%;transform:translateX(-50%);border-style:dashed;color:var(--navy2);
-  background:#eef3ff;font-style:italic;text-align:center;width:max-content;max-width:88%}
-.bubble.thought::after{left:50%;border-top-color:var(--navy2)}
-.caption{padding:.75rem .95rem;font-size:.98rem;border-top:3px solid var(--navy);background:#fff;flex:1}
-.caption strong{color:var(--navy)}
-.story .hidden-reality{filter:blur(7px);opacity:.4;transition:filter .6s ease,opacity .6s ease}
-.story.revealed .hidden-reality{filter:none;opacity:1}
-.reveal-row{padding:1.2rem clamp(1rem,3vw,1.6rem) 0;text-align:center}
-button.reveal,button.action{background:var(--orange);color:var(--navy);border:3px solid var(--navy);
-  font:inherit;font-weight:800;padding:.75rem 1.5rem;border-radius:999px;cursor:pointer;box-shadow:4px 4px 0 var(--navy)}
-button.reveal:hover,button.action:hover{background:#ffb703}
-button.reveal:active,button.action:active{transform:translate(2px,2px);box-shadow:2px 2px 0 var(--navy)}
-.reality{margin:1.2rem clamp(1rem,3vw,1.6rem) 0;background:#eef3ff;border:3px dashed var(--navy2);
-  border-radius:14px;padding:1rem 1.3rem;display:none}
-.story.revealed .reality{display:block}
-.reality h3{margin:.1rem 0 .4rem;color:var(--navy)}
-.boxes{display:grid;grid-template-columns:1fr 1fr;gap:1rem;padding:1.4rem clamp(1rem,3vw,1.6rem) 1.8rem}
-.box{border-radius:14px;padding:1.1rem 1.3rem;border:3px solid var(--navy)}
-.box h3{margin:.1rem 0 .5rem;font-size:1.1rem}
+.howto{background:#fff3d6;border:3px solid var(--navy);border-radius:var(--radius);padding:1.2rem 1.4rem}
+.howto h3{margin:.1rem 0 .6rem;color:var(--navy)}
+.howto ol{margin:.3rem 0;padding-left:1.4rem}
+.howto li{margin:.35rem 0}
+.note{font-weight:700;color:var(--navy);margin-top:1.3rem}
+
+/* Histoires : planche + bulles */
+.tag{display:inline-block;background:var(--orange);color:var(--navy);font-weight:800;font-size:.78rem;
+  padding:.15rem .7rem;border-radius:999px;text-transform:uppercase;letter-spacing:.06em;
+  vertical-align:middle;margin-left:.5rem;font-family:"Segoe UI",sans-serif}
+.story-grid{display:grid;grid-template-columns:minmax(300px,46%) 1fr;gap:1.8rem;
+  align-items:start;margin-top:1.2rem}
+.planche{margin:0;position:sticky;top:calc(var(--header-h) + 26px)}
+.planche img{display:block;width:100%;height:auto;border:3px solid var(--navy);
+  border-radius:16px;box-shadow:var(--shadow);background:var(--cream)}
+.planche figcaption{margin-top:.6rem;text-align:center;color:var(--muted);
+  font-weight:700;font-size:.93rem}
+ol.bulles{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:1rem}
+.bulle{position:relative;background:#fff;border:3px solid var(--navy);border-radius:16px;
+  padding:1rem 1.15rem 1rem 3.6rem;box-shadow:4px 4px 0 rgba(18,38,58,.85)}
+.bulle .num{position:absolute;left:.85rem;top:.95rem;width:2.1rem;height:2.1rem;border-radius:50%;
+  background:var(--navy);color:#fff;font-family:"Arial Black",sans-serif;
+  display:grid;place-items:center;font-size:1rem}
+.bulle .who{display:block;font-weight:800;font-size:.82rem;letter-spacing:.1em;
+  text-transform:uppercase;color:var(--muted);margin-bottom:.25rem}
+.bulle p{margin:0}
+.bulle .didascalie{color:var(--muted);font-size:.97rem;margin-top:.45rem}
+.bulle.jugement{border-color:var(--red);background:var(--red-bg)}
+.bulle.jugement .num{background:var(--red)}
+.bulle.jugement .who{color:var(--red)}
+.bulle.jugement .quote{font-weight:800;color:var(--red)}
+.bulle.pensee{border:3px dashed var(--blue);background:var(--blue-bg)}
+.bulle.pensee .num{background:var(--blue)}
+.bulle.pensee .who{color:var(--blue)}
+.bulle.pensee .quote{font-style:italic;color:var(--navy)}
+.bulle.explication{border-color:var(--green)}
+.bulle.explication .num{background:var(--green)}
+.bulle.explication .who{color:var(--green)}
+.bulle.retournement{border-color:var(--teal);background:#e9f4f6}
+.bulle.retournement .num{background:var(--teal)}
+.bulle.retournement .who{color:var(--teal)}
+.bulle.oldy{background:linear-gradient(135deg,var(--cream),#ffe3bd);border-color:var(--orange-dark)}
+.bulle.oldy .num{background:var(--orange);color:var(--navy)}
+.bulle.oldy .who{color:var(--orange-dark)}
+.bulle.oldy .quote{font-weight:800;color:var(--navy)}
+
+/* Pages « Oldy explique » */
+.explain-head{display:flex;align-items:center;gap:1rem;flex-wrap:wrap}
+.explain-head .paw{font-size:2.4rem;line-height:1}
+.boxes{display:grid;grid-template-columns:1fr 1fr;gap:1.1rem;margin-top:1.3rem}
+.box{border-radius:16px;padding:1.15rem 1.35rem;border:3px solid var(--navy);background:#fff}
+.box h3{margin:.1rem 0 .55rem;font-size:1.12rem;color:var(--navy)}
+.box.wide{grid-column:1/-1}
+.box.unseen{background:var(--blue-bg);border-style:dashed;border-color:var(--blue)}
 .box.keep{background:#fff3d6}
-.box.words{background:#e6f4ea}
+.box.words{background:var(--green-bg)}
 .box ul{margin:.3rem 0;padding-left:1.15rem}
-.box .bad{color:#b3261e;font-weight:700}
+.box li{margin:.45rem 0}
+.box .bad{color:var(--red);font-weight:700}
 .box .good{color:var(--green);font-weight:700}
-.quiz{margin-top:3.6rem;background:var(--paper);border:3px solid var(--navy);border-radius:22px;box-shadow:var(--shadow);padding:1.8rem clamp(1.2rem,4vw,2.2rem)}
-.quiz h2{color:var(--navy);margin-top:0}
-.quiz fieldset{border:2px solid #d8deeb;border-radius:14px;margin:0 0 1.2rem;padding:1rem 1.2rem}
+.box p{margin:.4rem 0}
+
+/* Quiz */
+.quiz fieldset{border:2.5px solid #cfd8e8;border-radius:14px;margin:0 0 1.2rem;
+  padding:1rem 1.2rem;background:#fff}
 .quiz legend{font-weight:800;color:var(--navy);padding:0 .4rem}
-.quiz label{display:block;padding:.45rem .6rem;border-radius:10px;cursor:pointer}
+.quiz label{display:block;padding:.5rem .6rem;border-radius:10px;cursor:pointer}
 .quiz label:hover{background:var(--cream)}
-.quiz input{width:1.15rem;height:1.15rem;accent-color:var(--orange-dark);vertical-align:-2px;margin-right:.5rem}
-.feedback{font-weight:700;margin:.6rem 0 0;display:none}
-.feedback.ok{color:var(--green)} .feedback.no{color:#b3261e}
-#quiz-result{font-size:1.15rem;font-weight:800;color:var(--navy)}
-.final{margin-top:3.6rem;background:var(--navy);color:#fff;border-radius:22px;box-shadow:var(--shadow);
-  text-align:center;padding:2.6rem clamp(1.2rem,5vw,3rem)}
-.final svg{width:min(240px,60vw)}
-.final h2{color:var(--orange);font-size:clamp(1.8rem,5vw,2.8rem);text-transform:uppercase;margin:.8rem 0}
-.final p{max-width:640px;margin:.7rem auto}
-.final .big{font-size:1.25rem;font-weight:800}
-.actions{display:flex;flex-wrap:wrap;gap:1rem;justify-content:center;margin-top:1.6rem}
-.actions a,.actions button{background:var(--orange);color:var(--navy);border:3px solid #fff;font:inherit;font-weight:800;
-  padding:.75rem 1.5rem;border-radius:999px;cursor:pointer;text-decoration:none}
-footer.site{text-align:center;color:var(--muted);padding:2rem 1rem 3rem;font-weight:600}
-@media (max-width:820px){
+.quiz input{width:1.15rem;height:1.15rem;accent-color:var(--orange-dark);
+  vertical-align:-2px;margin-right:.5rem}
+.feedback{font-weight:800;margin:.7rem 0 0;display:none}
+.feedback.ok{color:var(--green)} .feedback.no{color:var(--red)}
+.explanation{display:none;margin:.45rem 0 0;color:var(--muted)}
+.quiz.checked .explanation{display:block}
+#quiz-result{font-size:1.18rem;font-weight:800;color:var(--navy);margin-top:1.1rem}
+
+/* Dernière page */
+.final{background:var(--navy);color:#fff;text-align:center}
+.final .page-num{color:#ffb703}
+.final h2{color:var(--orange);text-transform:uppercase;font-size:clamp(1.9rem,5.5vw,3rem)}
+.final p{max-width:680px;margin:.8rem auto}
+.final .big{font-size:1.3rem;font-weight:800;color:#ffb703}
+.final .paw{font-size:3rem;line-height:1}
+.actions{display:flex;flex-wrap:wrap;gap:1rem;justify-content:center;margin-top:1.7rem}
+.actions a,.actions button{background:var(--orange);color:var(--navy);border:3px solid #fff;
+  padding:.75rem 1.5rem}
+.actions a:hover,.actions button:hover{background:#ffb703}
+#share-msg{font-weight:700;min-height:1.5em}
+
+/* Navigation lecteur */
+.reader-nav{position:sticky;bottom:0;z-index:98;background:rgba(254,250,224,.96);
+  border-top:3px solid var(--navy);padding:.7rem clamp(1rem,4vw,2rem);
+  display:flex;justify-content:space-between;align-items:center;gap:1rem}
+.reader-nav .inner{max-width:1180px;margin:0 auto;width:100%;
+  display:flex;justify-content:space-between;align-items:center;gap:1rem}
+button.nav-btn{background:var(--navy);color:#fff;border:3px solid var(--navy);
+  padding:.65rem 1.5rem;box-shadow:3px 3px 0 rgba(18,38,58,.45)}
+button.nav-btn:hover:not(:disabled){background:var(--navy2)}
+button.nav-btn:disabled{opacity:.38;cursor:not-allowed;box-shadow:none}
+#nav-counter{font-weight:800;color:var(--navy);text-align:center}
+footer.site{text-align:center;color:var(--muted);padding:1.6rem 1rem 2.4rem;font-weight:600}
+
+@media (max-width:900px){
+  .story-grid{grid-template-columns:1fr}
+  .planche{position:static}
+  .planche img{max-height:72vh;object-fit:contain;background:var(--cream)}
   .versus,.boxes{grid-template-columns:1fr}
-  .panel,.panel.wide{grid-column:span 6}
   body{font-size:17px}
+  nav.site a{margin-left:.7rem}
+  button.nav-btn{padding:.6rem 1rem}
 }
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
-  *{transition:none!important;animation:none!important}
+  *,*::before,*::after{transition:none!important;animation:none!important}
 }
+
+/* ---------- Impression : toutes les pages, une par feuille ---------- */
 @media print{
-  #progress,nav.site,.reveal-row,.actions,.sommaire{display:none!important}
-  body{background:#fff;font-size:14px}
-  section.story,.quiz,.final{box-shadow:none;break-inside:avoid}
-  .story .hidden-reality{filter:none;opacity:1}
-  .reality{display:block}
+  header.site,#progress-track,.toolbar,#sommaire,.reader-nav,footer.site,
+  .actions,.cover .hint,.no-print{display:none!important}
+  body{background:#fff;font-size:13.5px}
+  main{max-width:none;padding:0}
+  .page{display:block!important;border:none;border-radius:0;box-shadow:none;
+    padding:0;animation:none;break-after:page;page-break-after:always}
+  .page:last-of-type{break-after:auto;page-break-after:auto}
+  .final{background:#fff;color:var(--ink)}
+  .final h2{color:var(--navy)} .final .big{color:var(--orange-dark)}
+  .final .page-num{color:var(--orange-dark)}
+  .cover img{box-shadow:none;max-height:150mm;object-fit:cover}
+  .story-grid{grid-template-columns:42% 58%;gap:6mm}
+  .planche{position:static}
+  .planche img{box-shadow:none;max-height:235mm;width:auto;max-width:100%;margin:0 auto}
+  .bulle{box-shadow:none;break-inside:avoid}
+  .box,.versus article{box-shadow:none;break-inside:avoid}
+  .quiz .explanation{display:block!important}
+  .quiz .feedback{display:block}
+  .quiz fieldset{break-inside:avoid}
+  *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
 }
 </style>
+<noscript><style>.page{display:block!important;margin-bottom:2rem}.reader-nav,.toolbar{display:none}</style></noscript>
 </head>
 <body>
-<a class="skip" href="#contenu">Aller au contenu</a>
-<div id="progress" aria-hidden="true"></div>
-
-<svg width="0" height="0" style="position:absolute" aria-hidden="true">
-<defs>
-<symbol id="seb" viewBox="0 0 100 170">
-  <circle cx="50" cy="26" r="19" fill="#f2c49b"/><path d="M31 24a19 19 0 0 1 38 0l0-4a19 14 0 0 0-38 0z" fill="#5b3a24"/>
-  <circle cx="43" cy="27" r="2.4" fill="#1c2434"/><circle cx="57" cy="27" r="2.4" fill="#1c2434"/>
-  <path d="M43 36q7 5 14 0" stroke="#1c2434" stroke-width="2.4" fill="none" stroke-linecap="round"/>
-  <rect x="30" y="47" width="40" height="58" rx="10" fill="#f07d12"/>
-  <rect x="16" y="52" width="13" height="46" rx="6" fill="#f07d12"/><rect x="71" y="52" width="13" height="46" rx="6" fill="#f07d12"/>
-  <rect x="33" y="103" width="14" height="56" rx="6" fill="#1b2c52"/><rect x="53" y="103" width="14" height="56" rx="6" fill="#1b2c52"/>
-  <ellipse cx="38" cy="163" rx="10" ry="5" fill="#101d38"/><ellipse cx="62" cy="163" rx="10" ry="5" fill="#101d38"/>
-</symbol>
-<symbol id="person" viewBox="0 0 100 170">
-  <circle cx="50" cy="26" r="19" fill="#e8b48c"/><path d="M31 26a19 19 0 0 1 38 0l2 16h-9l-2-12H40l-2 12h-9z" fill="#2b2b2b"/>
-  <circle cx="43" cy="27" r="2.4" fill="#1c2434"/><circle cx="57" cy="27" r="2.4" fill="#1c2434"/>
-  <path d="M44 37h12" stroke="#1c2434" stroke-width="2.4" stroke-linecap="round"/>
-  <rect x="30" y="47" width="40" height="58" rx="10" fill="#7a8799"/>
-  <rect x="16" y="52" width="13" height="46" rx="6" fill="#7a8799"/><rect x="71" y="52" width="13" height="46" rx="6" fill="#7a8799"/>
-  <rect x="33" y="103" width="14" height="56" rx="6" fill="#3c4657"/><rect x="53" y="103" width="14" height="56" rx="6" fill="#3c4657"/>
-  <ellipse cx="38" cy="163" rx="10" ry="5" fill="#101d38"/><ellipse cx="62" cy="163" rx="10" ry="5" fill="#101d38"/>
-</symbol>
-<symbol id="oldy" viewBox="0 0 130 105">
-  <path d="M108 55q20-16 14-34" stroke="#d96f0e" stroke-width="8" fill="none" stroke-linecap="round"/>
-  <ellipse cx="62" cy="62" rx="44" ry="27" fill="#fff" stroke="#d8cfc0" stroke-width="2"/>
-  <ellipse cx="48" cy="55" rx="15" ry="11" fill="#f07d12"/><ellipse cx="82" cy="70" rx="12" ry="9" fill="#f07d12"/>
-  <rect x="30" y="80" width="10" height="22" rx="5" fill="#fff" stroke="#d8cfc0"/><rect x="84" y="80" width="10" height="22" rx="5" fill="#fff" stroke="#d8cfc0"/>
-  <circle cx="24" cy="42" r="20" fill="#fff" stroke="#d8cfc0" stroke-width="2"/>
-  <ellipse cx="12" cy="40" rx="8" ry="17" fill="#d96f0e" transform="rotate(14 12 40)"/>
-  <ellipse cx="37" cy="38" rx="8" ry="16" fill="#d96f0e" transform="rotate(-12 37 38)"/>
-  <ellipse cx="24" cy="34" rx="9" ry="7" fill="#f07d12"/>
-  <circle cx="18" cy="42" r="2.6" fill="#1c2434"/><circle cx="31" cy="42" r="2.6" fill="#1c2434"/>
-  <ellipse cx="24" cy="52" rx="5" ry="4" fill="#1c2434"/>
-  <path d="M18 60q6 5 12 0" stroke="#1c2434" stroke-width="2.2" fill="none" stroke-linecap="round"/>
-</symbol>
-</defs>
-</svg>
+<a class="skip" href="#contenu">Aller au contenu de l'album</a>
 
 <header class="site">
   <a class="brand" href="index.html">OLDY &amp; SÉBASTIEN<small>RENDONS VISIBLE L'INVISIBLE</small></a>
@@ -190,19 +257,48 @@ footer.site{text-align:center;color:var(--muted);padding:2rem 1rem 3rem;font-wei
   </nav>
 </header>
 
-<main class="wrap" id="contenu">
-  <div class="hero">
-    <span class="kicker">✦ 4 histoires vraies ✦ tout public ✦</span>
-    <h1>Ne juge pas ce que tu <span class="hl">ne vois pas</span></h1>
-    <p class="lead">Le handicap invisible ne se voit pas. Mais les jugements, eux, se ressentent profondément.
-    Voici quatre situations du quotidien, vécues par des millions de personnes. Dans chaque histoire,
-    clique sur <strong>« Révéler ce qu'on ne voit pas »</strong> pour découvrir ce qui se passe à l'intérieur.</p>
-    <svg class="oldy-hero" role="img" aria-label="Oldy, épagneul breton roux et blanc, compagnon de Sébastien"><use href="#oldy"/></svg>
-  </div>
+<div id="progress-track" aria-hidden="true"><div id="progress"></div></div>
 
+<div class="toolbar">
+  <div class="group">
+    <button class="tool" type="button" id="btn-sommaire" aria-expanded="false" aria-controls="sommaire">📖 Sommaire</button>
+    <button class="tool" type="button" id="btn-print-top">🖨️ Imprimer l'album</button>
+  </div>
+  <p id="page-counter" aria-live="polite">Page 1 sur 12</p>
+</div>
+
+<nav id="sommaire" aria-label="Sommaire de l'album" hidden>
+  <div class="panel">
+    <h2>Sommaire — choisis une page</h2>
+    <ol id="sommaire-list"></ol>
+  </div>
+</nav>
+
+<main id="contenu" tabindex="-1">
+
+<!-- ============ PAGE 1 · COUVERTURE ============ -->
+<section class="page cover active" data-title="Couverture" aria-labelledby="titre-p1">
+  <p class="page-num">Page 1 · Couverture</p>
+  <span class="kicker">✦ Rendons visible l'invisible ✦</span>
+  <h1 id="titre-p1" tabindex="-1">Ne juge pas ce que tu <span class="hl">ne vois pas</span></h1>
+  <p class="authors">Oldy &amp; Sébastien</p>
+  <img src="images/couverture.webp" width="1400" height="788" loading="eager" fetchpriority="high" decoding="async"
+       alt="Couverture de l'album : Sébastien et Oldy, son épagneul breton roux et blanc, avancent ensemble, entourés de personnes du quotidien dont les handicaps invisibles sont symbolisés par de petites bulles de pensée.">
+  <p class="meta">Album BD · 4 histoires · tout public</p>
+  <button class="action" type="button" data-goto="2">▶ Commencer la lecture</button>
+  <p class="hint">Tourne les pages avec les boutons Précédent / Suivant, les flèches du clavier ← →, ou en balayant l'écran du doigt.</p>
+</section>
+
+<!-- ============ PAGE 2 · PRÉSENTATION ============ -->
+<section class="page" data-title="Présentation d'Oldy" aria-labelledby="titre-p2">
+  <p class="page-num">Page 2 · Présentation</p>
+  <h2 id="titre-p2" tabindex="-1">🐾 Moi, c'est Oldy !</h2>
+  <p class="lead">Je suis un épagneul breton, et j'accompagne Sébastien partout. Sébastien vit avec un handicap
+  invisible : il ne se voit pas, mais il se vit chaque jour. Dans cet album, je te montre quatre situations
+  du quotidien où les gens jugent sans savoir… et ce qui se passe vraiment à l'intérieur.</p>
   <div class="versus">
     <article class="seen">
-      <h2>👀 Ce que l'on voit</h2>
+      <h3>👀 Ce que l'on voit</h3>
       <ul>
         <li>Une personne debout, qui marche, qui sourit.</li>
         <li>Une voiture garée sur une place réservée, sans fauteuil roulant.</li>
@@ -211,7 +307,7 @@ footer.site{text-align:center;color:var(--muted);padding:2rem 1rem 3rem;font-wei
       </ul>
     </article>
     <article class="unseen">
-      <h2>💭 Ce que l'on ne voit pas</h2>
+      <h3>💭 Ce que l'on ne voit pas</h3>
       <ul>
         <li>La douleur, la fatigue, les crises, l'angoisse.</li>
         <li>Une carte de stationnement obtenue après un dossier médical.</li>
@@ -220,437 +316,560 @@ footer.site{text-align:center;color:var(--muted);padding:2rem 1rem 3rem;font-wei
       </ul>
     </article>
   </div>
-  <p class="howto">La grande majorité des handicaps sont invisibles : on ne peut pas deviner l'état de santé d'une personne en la regardant quelques secondes.</p>
-
-  <nav class="sommaire" aria-label="Sommaire des histoires">
-    <h2>📖 Les 4 histoires</h2>
+  <div class="howto">
+    <h3>📖 Comment lire cet album</h3>
     <ol>
-      <li><a href="#histoire-1"><span class="num">1</span><span>« T'as pas l'air malade ! »<small>Au quotidien, entre proches et inconnus</small></span></a></li>
-      <li><a href="#histoire-2"><span class="num">2</span><span>La place de parking réservée<small>La carte de stationnement, ce n'est pas que le fauteuil</small></span></a></li>
-      <li><a href="#histoire-3"><span class="num">3</span><span>La place assise prioritaire<small>Dans le bus, les regards qui pèsent</small></span></a></li>
-      <li><a href="#histoire-4"><span class="num">4</span><span>Les aménagements au travail et à l'école<small>RQTH : un droit, pas un privilège</small></span></a></li>
+      <li><strong>Regarde la planche</strong> de bande dessinée, puis lis les <strong>6 bulles numérotées</strong> dans l'ordre : la situation, le jugement, la pensée intérieure, l'explication, le retournement… et mon petit mot à moi, Oldy.</li>
+      <li>Après chaque histoire, une page <strong>« Oldy explique »</strong> te donne ce qu'on ne voyait pas, l'essentiel à retenir et les mots qui font du bien.</li>
+      <li>À la fin, un <strong>quiz en 4 questions</strong> pour vérifier tes réflexes. Prêt ? Tourne la page !</li>
     </ol>
-  </nav>
+  </div>
+  <p class="note">La grande majorité des handicaps sont invisibles : on ne peut pas deviner l'état de santé
+  d'une personne en la regardant quelques secondes.</p>
+</section>
 
-  <!-- HISTOIRE 1 -->
-  <section class="story" id="histoire-1" aria-labelledby="titre-1">
-    <div class="story-head">
-      <span class="num" aria-hidden="true">1</span>
-      <h2 id="titre-1">« T'as pas l'air malade ! »<span class="tag">Quotidien</span></h2>
-      <p>Un samedi au marché. Sébastien a fait l'effort de sortir : il sourit, il discute. Et c'est précisément ce sourire qui va lui être reproché.</p>
-    </div>
-    <div class="panels">
-      <article class="panel wide">
-        <div class="scene bg-cafe">
-          <div class="props" aria-hidden="true"><span style="top:8px;right:14px">🧺</span><span style="top:44px;left:10px">☕</span></div>
-          <svg class="char" aria-hidden="true"><use href="#person"/></svg>
-          <svg class="char" aria-hidden="true"><use href="#seb"/></svg>
-          <svg class="char small" aria-hidden="true"><use href="#oldy"/></svg>
-        </div>
-        <p class="caption"><strong>La situation.</strong> Sébastien croise une connaissance. Il a l'air en forme : il marche, il rit, Oldy trotte à ses côtés.</p>
-      </article>
-      <article class="panel wide">
-        <div class="scene bg-cafe">
-          <p class="bubble judge">Franchement, t'as pas l'air malade, toi ! On se demande si tu n'exagères pas un peu…</p>
-          <svg class="char" aria-hidden="true"><use href="#person"/></svg>
-          <svg class="char" aria-hidden="true"><use href="#seb"/></svg>
-        </div>
-        <p class="caption"><strong>Le jugement.</strong> Une phrase, dite presque en passant. Mais elle met en doute tout ce qu'il vit.</p>
-      </article>
-      <article class="panel">
-        <div class="scene bg-cafe">
-          <p class="bubble thought hidden-reality">Si tu savais… Cette nuit, la douleur m'a réveillé quatre fois. Je suis venu quand même, pour ne pas rester enfermé.</p>
-          <svg class="char" aria-hidden="true"><use href="#seb"/></svg>
-          <svg class="char small" aria-hidden="true"><use href="#oldy"/></svg>
-        </div>
-        <p class="caption"><strong>À l'intérieur.</strong> Ce que personne ne voit : la nuit sans sommeil, le corps qui brûle, l'énergie comptée au compte-gouttes.</p>
-      </article>
-      <article class="panel">
-        <div class="scene bg-cafe">
-          <p class="bubble say">Je comprends, ça ne se voit pas. Mais une maladie n'a pas besoin d'être visible pour être réelle.</p>
-          <svg class="char" aria-hidden="true"><use href="#seb"/></svg>
-          <svg class="char" aria-hidden="true"><use href="#person"/></svg>
-        </div>
-        <p class="caption"><strong>L'explication.</strong> Sébastien répond calmement. Encore une fois. C'est aussi ça, la fatigue invisible : devoir se justifier.</p>
-      </article>
-      <article class="panel">
-        <div class="scene bg-cafe">
-          <p class="bubble say">Pardon… je ne m'étais jamais posé la question. Comment tu vas, vraiment, aujourd'hui ?</p>
-          <svg class="char" aria-hidden="true"><use href="#person"/></svg>
-          <svg class="char" aria-hidden="true"><use href="#seb"/></svg>
-          <svg class="char small" aria-hidden="true"><use href="#oldy"/></svg>
-        </div>
-        <p class="caption"><strong>Le retournement.</strong> Une vraie question, enfin. Oldy remue la queue : on peut toujours apprendre.</p>
-      </article>
-    </div>
-    <div class="reveal-row"><button class="reveal" type="button" aria-expanded="false">👁️ Révéler ce qu'on ne voit pas</button></div>
-    <div class="reality">
+<!-- ============ PAGE 3 · HISTOIRE 1 ============ -->
+<section class="page" data-title="Histoire 1 · « T'as pas l'air malade ! »" aria-labelledby="titre-p3">
+  <p class="page-num">Page 3 · Histoire 1 sur 4</p>
+  <h2 id="titre-p3" tabindex="-1">« T'as pas l'air malade ! »<span class="tag">Quotidien</span></h2>
+  <p class="lead">Un samedi au marché. Sébastien a fait l'effort de sortir : il sourit, il discute.
+  Et c'est précisément ce sourire qui va lui être reproché.</p>
+  <div class="story-grid">
+    <figure class="planche">
+      <img src="images/planche-marche.webp" width="1200" height="1600" loading="eager" decoding="async"
+           alt="Planche de bande dessinée : au marché, entre les étals colorés, Sébastien discute en souriant avec une connaissance, Oldy l'épagneul breton à ses côtés ; la connaissance doute de sa maladie invisible.">
+      <figcaption>Au marché : Sébastien sourit, Oldy à ses côtés. Ce sourire ne dit rien de sa nuit, ni de sa douleur.</figcaption>
+    </figure>
+    <ol class="bulles">
+      <li class="bulle situation"><span class="num" aria-hidden="true">1</span>
+        <span class="who">La situation · le narrateur</span>
+        <p>Sébastien croise une connaissance au marché. Il a l'air en forme : il marche, il rit, Oldy trotte à ses côtés.</p></li>
+      <li class="bulle jugement"><span class="num" aria-hidden="true">2</span>
+        <span class="who">Le jugement · la connaissance</span>
+        <p class="quote">« Franchement, t'as pas l'air malade, toi ! On se demande si tu n'exagères pas un peu… »</p>
+        <p class="didascalie">Une phrase, dite presque en passant. Mais elle met en doute tout ce qu'il vit.</p></li>
+      <li class="bulle pensee"><span class="num" aria-hidden="true">3</span>
+        <span class="who">Pensée intérieure · Sébastien</span>
+        <p class="quote">Si tu savais… Cette nuit, la douleur m'a réveillé quatre fois. Je suis venu quand même, pour ne pas rester enfermé.</p>
+        <p class="didascalie">Ce que personne ne voit : la nuit sans sommeil, le corps qui brûle, l'énergie comptée au compte-gouttes.</p></li>
+      <li class="bulle explication"><span class="num" aria-hidden="true">4</span>
+        <span class="who">L'explication · Sébastien</span>
+        <p>« Je comprends, ça ne se voit pas. Mais une maladie n'a pas besoin d'être visible pour être réelle. »</p>
+        <p class="didascalie">Il répond calmement. Encore une fois. C'est aussi ça, la fatigue invisible : devoir se justifier.</p></li>
+      <li class="bulle retournement"><span class="num" aria-hidden="true">5</span>
+        <span class="who">Le retournement · la connaissance</span>
+        <p>« Pardon… je ne m'étais jamais posé la question. Comment tu vas, vraiment, aujourd'hui ? »</p>
+        <p class="didascalie">Une vraie question, enfin. Oldy remue la queue : on peut toujours apprendre.</p></li>
+      <li class="bulle oldy"><span class="num" aria-hidden="true">6</span>
+        <span class="who">🐾 Le mot d'Oldy</span>
+        <p class="quote">Sourire, ce n'est pas tricher : c'est faire de son mieux. Crois les gens, ça ne coûte rien !</p></li>
+    </ol>
+  </div>
+</section>
+
+<!-- ============ PAGE 4 · OLDY EXPLIQUE 1 ============ -->
+<section class="page" data-title="Oldy explique · Histoire 1" aria-labelledby="titre-p4">
+  <p class="page-num">Page 4 · Oldy explique</p>
+  <div class="explain-head"><span class="paw" aria-hidden="true">🐾</span>
+    <h2 id="titre-p4" tabindex="-1">Oldy explique : le sourire ne dit pas tout</h2></div>
+  <div class="boxes">
+    <div class="box unseen wide">
       <h3>💭 Ce qu'on ne voyait pas</h3>
-      <p>Beaucoup de maladies chroniques fonctionnent par poussées : il y a des jours « avec » et des jours « sans ». Le jour où tu croises la personne, c'est peut-être son meilleur jour de la semaine — celui qu'elle a choisi pour sortir. Sourire ne veut pas dire ne pas souffrir ; ça veut souvent dire : « je fais de mon mieux ».</p>
+      <p>Beaucoup de maladies chroniques fonctionnent par poussées : il y a des jours « avec » et des jours
+      « sans ». Le jour où tu croises la personne, c'est peut-être son meilleur jour de la semaine — celui
+      qu'elle a choisi pour sortir. Sourire ne veut pas dire ne pas souffrir ; ça veut souvent dire :
+      « je fais de mon mieux ».</p>
     </div>
-    <div class="boxes">
-      <div class="box keep">
-        <h3>💡 À retenir</h3>
-        <p>Une maladie invisible est une maladie réelle. Diabète, fibromyalgie, épilepsie, dépression, maladies inflammatoires… la plupart ne se voient pas, mais se vivent chaque jour. Personne n'a à prouver publiquement son état de santé pour être cru. Avant de douter, demande-toi : <em>est-ce que j'ai vraiment toutes les informations ?</em></p>
-      </div>
-      <div class="box words">
-        <h3>🗣️ Au lieu de dire… / Tu peux dire…</h3>
-        <ul>
-          <li><span class="bad">« T'as pas l'air malade. »</span> → <span class="good">« Comment tu te sens aujourd'hui ? »</span></li>
-          <li><span class="bad">« C'est dans ta tête. »</span> → <span class="good">« Je te crois. De quoi as-tu besoin ? »</span></li>
-          <li><span class="bad">« Moi aussi je suis fatigué. »</span> → <span class="good">« Ça a l'air dur. Je suis là si besoin. »</span></li>
-        </ul>
-      </div>
+    <div class="box keep">
+      <h3>💡 À retenir</h3>
+      <p>Une maladie invisible est une maladie réelle. Diabète, fibromyalgie, épilepsie, dépression,
+      maladies inflammatoires… la plupart ne se voient pas, mais se vivent chaque jour. Personne n'a à
+      prouver publiquement son état de santé pour être cru. Avant de douter, demande-toi :
+      <em>est-ce que j'ai vraiment toutes les informations ?</em></p>
     </div>
-  </section>
+    <div class="box words">
+      <h3>🗣️ Au lieu de dire… / Tu peux dire…</h3>
+      <ul>
+        <li><span class="bad">« T'as pas l'air malade. »</span> → <span class="good">« Comment tu te sens aujourd'hui ? »</span></li>
+        <li><span class="bad">« C'est dans ta tête. »</span> → <span class="good">« Je te crois. De quoi as-tu besoin ? »</span></li>
+        <li><span class="bad">« Moi aussi je suis fatigué. »</span> → <span class="good">« Ça a l'air dur. Je suis là si besoin. »</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
 
-  <!-- HISTOIRE 2 -->
-  <section class="story" id="histoire-2" aria-labelledby="titre-2">
-    <div class="story-head">
-      <span class="num" aria-hidden="true">2</span>
-      <h2 id="titre-2">La place de parking réservée<span class="tag">Espace public</span></h2>
-      <p>Sur le parking du supermarché, Sébastien se gare sur une place réservée. Il descend de voiture… sur ses deux jambes. Un passant s'enflamme.</p>
-    </div>
-    <div class="panels">
-      <article class="panel wide">
-        <div class="scene bg-street">
-          <div class="props" aria-hidden="true"><span style="top:10px;left:14px">♿</span><span style="top:8px;right:16px">🚗</span></div>
-          <svg class="char" aria-hidden="true"><use href="#seb"/></svg>
-          <svg class="char small" aria-hidden="true"><use href="#oldy"/></svg>
-        </div>
-        <p class="caption"><strong>La situation.</strong> Sébastien place sa carte de stationnement derrière le pare-brise et descend, sans fauteuil roulant.</p>
-      </article>
-      <article class="panel wide">
-        <div class="scene bg-street">
-          <p class="bubble judge">Honteux ! Ces places, c'est pour les vrais handicapés, pas pour les gens en pleine forme !</p>
-          <svg class="char" aria-hidden="true"><use href="#person"/></svg>
-          <svg class="char" aria-hidden="true"><use href="#seb"/></svg>
-        </div>
-        <p class="caption"><strong>Le jugement.</strong> Le passant a décidé en trois secondes qui mérite ou non cette place.</p>
-      </article>
-      <article class="panel">
-        <div class="scene bg-street">
-          <p class="bubble thought hidden-reality">Marcher 200 mètres de plus, aujourd'hui, c'est risquer de ne pas pouvoir rentrer. Cette place, c'est ce qui me permet de faire mes courses seul.</p>
-          <svg class="char" aria-hidden="true"><use href="#seb"/></svg>
-        </div>
-        <p class="caption"><strong>À l'intérieur.</strong> La douleur qui monte à chaque pas, le souffle court, la peur de la chute — rien de tout ça ne se voit de loin.</p>
-      </article>
-      <article class="panel">
-        <div class="scene bg-street">
-          <p class="bubble say">J'ai une carte, délivrée après un dossier médical. Elle ne concerne pas que les fauteuils : douleur, fatigue, cœur, respiration…</p>
-          <svg class="char" aria-hidden="true"><use href="#seb"/></svg>
-          <svg class="char" aria-hidden="true"><use href="#person"/></svg>
-        </div>
-        <p class="caption"><strong>L'explication.</strong> La carte n'est pas un passe-droit : c'est une reconnaissance officielle, obtenue après évaluation.</p>
-      </article>
-      <article class="panel">
-        <div class="scene bg-street">
-          <p class="bubble say">Je ne savais pas… Excusez-moi. Je pensais bien faire.</p>
-          <svg class="char" aria-hidden="true"><use href="#person"/></svg>
-          <svg class="char" aria-hidden="true"><use href="#seb"/></svg>
-          <svg class="char small" aria-hidden="true"><use href="#oldy"/></svg>
-        </div>
-        <p class="caption"><strong>Le retournement.</strong> Défendre les places réservées, oui. Juger la personne qui s'y gare, non.</p>
-      </article>
-    </div>
-    <div class="reveal-row"><button class="reveal" type="button" aria-expanded="false">👁️ Révéler ce qu'on ne voit pas</button></div>
-    <div class="reality">
+<!-- ============ PAGE 5 · HISTOIRE 2 ============ -->
+<section class="page" data-title="Histoire 2 · La place de parking réservée" aria-labelledby="titre-p5">
+  <p class="page-num">Page 5 · Histoire 2 sur 4</p>
+  <h2 id="titre-p5" tabindex="-1">La place de parking réservée<span class="tag">Espace public</span></h2>
+  <p class="lead">Sur le parking du supermarché, Sébastien se gare sur une place réservée.
+  Il descend de voiture… sur ses deux jambes. Un passant s'enflamme.</p>
+  <div class="story-grid">
+    <figure class="planche">
+      <img src="images/planche-parking.webp" width="1200" height="1600" loading="lazy" decoding="async"
+           alt="Planche de bande dessinée : Sébastien et Oldy descendent de leur voiture garée sur une place de stationnement réservée, carte affichée derrière le pare-brise, sous le regard réprobateur d'un passant.">
+      <figcaption>Sur le parking : la carte est affichée, le droit est reconnu. Le reste ne regarde personne.</figcaption>
+    </figure>
+    <ol class="bulles">
+      <li class="bulle situation"><span class="num" aria-hidden="true">1</span>
+        <span class="who">La situation · le narrateur</span>
+        <p>Sébastien place sa carte de stationnement derrière le pare-brise et descend, sans fauteuil roulant. Oldy saute à côté de lui.</p></li>
+      <li class="bulle jugement"><span class="num" aria-hidden="true">2</span>
+        <span class="who">Le jugement · un passant</span>
+        <p class="quote">« Honteux ! Ces places, c'est pour les vrais handicapés, pas pour les gens en pleine forme ! »</p>
+        <p class="didascalie">Le passant a décidé en trois secondes qui mérite ou non cette place.</p></li>
+      <li class="bulle pensee"><span class="num" aria-hidden="true">3</span>
+        <span class="who">Pensée intérieure · Sébastien</span>
+        <p class="quote">Marcher 200 mètres de plus, aujourd'hui, c'est risquer de ne pas pouvoir rentrer. Cette place, c'est ce qui me permet de faire mes courses seul.</p>
+        <p class="didascalie">La douleur qui monte à chaque pas, le souffle court, la peur de la chute — rien de tout ça ne se voit de loin.</p></li>
+      <li class="bulle explication"><span class="num" aria-hidden="true">4</span>
+        <span class="who">L'explication · Sébastien</span>
+        <p>« J'ai une carte, délivrée après un dossier médical. Elle ne concerne pas que les fauteuils : douleur, fatigue, cœur, respiration… »</p>
+        <p class="didascalie">La carte n'est pas un passe-droit : c'est une reconnaissance officielle, obtenue après évaluation.</p></li>
+      <li class="bulle retournement"><span class="num" aria-hidden="true">5</span>
+        <span class="who">Le retournement · le passant</span>
+        <p>« Je ne savais pas… Excusez-moi. Je pensais bien faire. »</p>
+        <p class="didascalie">Défendre les places réservées, oui. Juger la personne qui s'y gare, non.</p></li>
+      <li class="bulle oldy"><span class="num" aria-hidden="true">6</span>
+        <span class="who">🐾 Le mot d'Oldy</span>
+        <p class="quote">Une carte affichée, c'est un droit reconnu. Pas besoin de jouer au détective de la santé des autres !</p></li>
+    </ol>
+  </div>
+</section>
+
+<!-- ============ PAGE 6 · OLDY EXPLIQUE 2 ============ -->
+<section class="page" data-title="Oldy explique · Histoire 2" aria-labelledby="titre-p6">
+  <p class="page-num">Page 6 · Oldy explique</p>
+  <div class="explain-head"><span class="paw" aria-hidden="true">🐾</span>
+    <h2 id="titre-p6" tabindex="-1">Oldy explique : la carte de stationnement</h2></div>
+  <div class="boxes">
+    <div class="box unseen wide">
       <h3>💭 Ce qu'on ne voyait pas</h3>
-      <p>Pour beaucoup de personnes, la distance entre la voiture et l'entrée du magasin fait toute la différence entre « je peux faire mes courses » et « je reste chez moi ». La place réservée, ce n'est pas du confort : c'est de l'autonomie.</p>
+      <p>Pour beaucoup de personnes, la distance entre la voiture et l'entrée du magasin fait toute la
+      différence entre « je peux faire mes courses » et « je reste chez moi ». La place réservée, ce n'est
+      pas du confort : c'est de l'autonomie.</p>
     </div>
-    <div class="boxes">
-      <div class="box keep">
-        <h3>💡 À retenir</h3>
-        <p>En France, la <strong>carte mobilité inclusion (CMI) mention « stationnement »</strong> est attribuée par la <strong>MDPH</strong> (maison départementale des personnes handicapées), après examen d'un dossier médical. Elle concerne les personnes dont la mobilité est réduite — pas uniquement les personnes en fauteuil roulant. Si la carte est affichée, la personne est dans son droit : ce n'est pas aux passants de vérifier son état de santé.</p>
-      </div>
-      <div class="box words">
-        <h3>🗣️ Au lieu de dire… / Tu peux faire…</h3>
-        <ul>
-          <li><span class="bad">« Vous n'avez rien à faire là ! »</span> → <span class="good">Regarder si la carte est affichée, puis passer ton chemin.</span></li>
-          <li><span class="bad">Exiger des explications sur sa maladie</span> → <span class="good">Proposer ton aide : « Je peux vous aider à porter ça ? »</span></li>
-          <li><span class="bad">Photographier et dénoncer sur les réseaux</span> → <span class="good">Signaler seulement une vraie fraude avérée, sans carte.</span></li>
-        </ul>
-      </div>
+    <div class="box keep">
+      <h3>💡 À retenir</h3>
+      <p>En France, la <strong>carte mobilité inclusion (CMI) mention « stationnement »</strong> est attribuée
+      par la <strong>MDPH</strong> (maison départementale des personnes handicapées), après examen d'un dossier
+      médical. Elle concerne les personnes dont la mobilité est réduite — pas uniquement les personnes en
+      fauteuil roulant. Si la carte est affichée, la personne est dans son droit : ce n'est pas aux passants
+      de vérifier son état de santé, et <strong>personne n'a à se justifier en public</strong>.</p>
     </div>
-  </section>
+    <div class="box words">
+      <h3>🗣️ Au lieu de dire… / Tu peux faire…</h3>
+      <ul>
+        <li><span class="bad">« Vous n'avez rien à faire là ! »</span> → <span class="good">Regarder si la carte est affichée, puis passer ton chemin.</span></li>
+        <li><span class="bad">Exiger des explications sur sa maladie</span> → <span class="good">Proposer ton aide : « Je peux vous aider à porter ça ? »</span></li>
+        <li><span class="bad">Photographier et dénoncer sur les réseaux</span> → <span class="good">Signaler seulement une vraie fraude avérée, sans carte.</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
 
-  <!-- HISTOIRE 3 -->
-  <section class="story" id="histoire-3" aria-labelledby="titre-3">
-    <div class="story-head">
-      <span class="num" aria-hidden="true">3</span>
-      <h2 id="titre-3">La place assise prioritaire<span class="tag">Transport</span></h2>
-      <p>Dans le bus, Sébastien s'assoit sur une place prioritaire. Il est jeune, il n'a ni canne ni plâtre. Les regards commencent.</p>
-    </div>
-    <div class="panels">
-      <article class="panel wide">
-        <div class="scene bg-bus">
-          <div class="props" aria-hidden="true"><span style="top:8px;left:14px">🚌</span><span style="top:10px;right:16px">💺</span></div>
-          <svg class="char" aria-hidden="true"><use href="#seb"/></svg>
-          <svg class="char" aria-hidden="true"><use href="#person"/></svg>
-        </div>
-        <p class="caption"><strong>La situation.</strong> Le bus se remplit. Sébastien reste assis sur la place prioritaire, Oldy couché à ses pieds.</p>
-      </article>
-      <article class="panel wide">
-        <div class="scene bg-bus">
-          <p class="bubble judge">Il est jeune, il pourrait se lever, quand même ! Les jeunes d'aujourd'hui…</p>
-          <svg class="char" aria-hidden="true"><use href="#person"/></svg>
-          <svg class="char" aria-hidden="true"><use href="#seb"/></svg>
-        </div>
-        <p class="caption"><strong>Le jugement.</strong> Pas une question, pas un mot adressé à Sébastien : juste des remarques assez fort pour qu'il entende.</p>
-      </article>
-      <article class="panel">
-        <div class="scene bg-bus">
-          <p class="bubble thought hidden-reality">Si je me lève, le bus qui bouge, la douleur, les vertiges… je risque de tomber. Et je devrais expliquer ma maladie à tout le bus ?</p>
-          <svg class="char" aria-hidden="true"><use href="#seb"/></svg>
-          <svg class="char small" aria-hidden="true"><use href="#oldy"/></svg>
-        </div>
-        <p class="caption"><strong>À l'intérieur.</strong> La honte qui monte, l'envie de disparaître, et ce dilemme : se justifier devant des inconnus ou encaisser.</p>
-      </article>
-      <article class="panel">
-        <div class="scene bg-bus">
-          <p class="bubble say">Pardon, je suis en situation de handicap, je ne peux pas rester debout. Mais si quelqu'un a besoin de la place, dites-le-moi.</p>
-          <svg class="char" aria-hidden="true"><use href="#seb"/></svg>
-          <svg class="char" aria-hidden="true"><use href="#person"/></svg>
-        </div>
-        <p class="caption"><strong>L'explication.</strong> Il n'aurait pas à le dire. Mais il le dit, pour désamorcer. Encore une justification de plus dans sa journée.</p>
-      </article>
-      <article class="panel">
-        <div class="scene bg-bus">
-          <p class="bubble say">Ah, pardon, on ne pouvait pas savoir… Restez assis, bien sûr.</p>
-          <svg class="char" aria-hidden="true"><use href="#person"/></svg>
-          <svg class="char" aria-hidden="true"><use href="#seb"/></svg>
-          <svg class="char small" aria-hidden="true"><use href="#oldy"/></svg>
-        </div>
-        <p class="caption"><strong>Le retournement.</strong> « On ne pouvait pas savoir » : c'est exactement pour ça qu'il ne faut pas juger.</p>
-      </article>
-    </div>
-    <div class="reveal-row"><button class="reveal" type="button" aria-expanded="false">👁️ Révéler ce qu'on ne voit pas</button></div>
-    <div class="reality">
+<!-- ============ PAGE 7 · HISTOIRE 3 ============ -->
+<section class="page" data-title="Histoire 3 · La place assise prioritaire" aria-labelledby="titre-p7">
+  <p class="page-num">Page 7 · Histoire 3 sur 4</p>
+  <h2 id="titre-p7" tabindex="-1">La place assise prioritaire<span class="tag">Transport</span></h2>
+  <p class="lead">Dans le bus, Sébastien s'assoit sur une place prioritaire. Il est jeune,
+  il n'a ni canne ni plâtre. Les regards commencent.</p>
+  <div class="story-grid">
+    <figure class="planche">
+      <img src="images/planche-bus.webp" width="1200" height="1600" loading="lazy" decoding="async"
+           alt="Planche de bande dessinée : dans un bus, Sébastien est assis sur une place prioritaire, Oldy couché à ses pieds, pendant que d'autres voyageurs debout le regardent avec réprobation.">
+      <figcaption>Dans le bus : assis parce qu'il le faut, pas par confort. Oldy veille.</figcaption>
+    </figure>
+    <ol class="bulles">
+      <li class="bulle situation"><span class="num" aria-hidden="true">1</span>
+        <span class="who">La situation · le narrateur</span>
+        <p>Le bus se remplit. Sébastien reste assis sur la place prioritaire, Oldy couché à ses pieds.</p></li>
+      <li class="bulle jugement"><span class="num" aria-hidden="true">2</span>
+        <span class="who">Le jugement · des voyageurs</span>
+        <p class="quote">« Il est jeune, il pourrait se lever, quand même ! Les jeunes d'aujourd'hui… »</p>
+        <p class="didascalie">Pas une question, pas un mot adressé à Sébastien : juste des remarques assez fort pour qu'il entende.</p></li>
+      <li class="bulle pensee"><span class="num" aria-hidden="true">3</span>
+        <span class="who">Pensée intérieure · Sébastien</span>
+        <p class="quote">Si je me lève, le bus qui bouge, la douleur, les vertiges… je risque de tomber. Et je devrais expliquer ma maladie à tout le bus ?</p>
+        <p class="didascalie">La honte qui monte, l'envie de disparaître, et ce dilemme : se justifier devant des inconnus ou encaisser.</p></li>
+      <li class="bulle explication"><span class="num" aria-hidden="true">4</span>
+        <span class="who">L'explication · Sébastien</span>
+        <p>« Pardon, je suis en situation de handicap, je ne peux pas rester debout. Mais si quelqu'un a besoin de la place, dites-le-moi. »</p>
+        <p class="didascalie">Il n'aurait pas à le dire. Mais il le dit, pour désamorcer. Encore une justification de plus dans sa journée.</p></li>
+      <li class="bulle retournement"><span class="num" aria-hidden="true">5</span>
+        <span class="who">Le retournement · une voyageuse</span>
+        <p>« Ah, pardon, on ne pouvait pas savoir… Restez assis, bien sûr. »</p>
+        <p class="didascalie">« On ne pouvait pas savoir » : c'est exactement pour ça qu'il ne faut pas juger.</p></li>
+      <li class="bulle oldy"><span class="num" aria-hidden="true">6</span>
+        <span class="who">🐾 Le mot d'Oldy</span>
+        <p class="quote">Jeune ne veut pas dire « en pleine forme ». Une place prioritaire, c'est pour tous les handicaps, même ceux qu'on ne voit pas !</p></li>
+    </ol>
+  </div>
+</section>
+
+<!-- ============ PAGE 8 · OLDY EXPLIQUE 3 ============ -->
+<section class="page" data-title="Oldy explique · Histoire 3" aria-labelledby="titre-p8">
+  <p class="page-num">Page 8 · Oldy explique</p>
+  <div class="explain-head"><span class="paw" aria-hidden="true">🐾</span>
+    <h2 id="titre-p8" tabindex="-1">Oldy explique : les places prioritaires</h2></div>
+  <div class="boxes">
+    <div class="box unseen wide">
       <h3>💭 Ce qu'on ne voyait pas</h3>
-      <p>Fatigue chronique, douleur, troubles de l'équilibre, maladie cardiaque, épilepsie, grossesse difficile… Beaucoup de raisons de ne pas pouvoir rester debout ne se voient pas. Et l'âge n'y change rien : on peut être jeune et en situation de handicap.</p>
+      <p>Fatigue chronique, douleur, troubles de l'équilibre, maladie cardiaque, épilepsie, grossesse
+      difficile… Beaucoup de raisons de ne pas pouvoir rester debout ne se voient pas. Et l'âge n'y change
+      rien : on peut être jeune et en situation de handicap.</p>
     </div>
-    <div class="boxes">
-      <div class="box keep">
-        <h3>💡 À retenir</h3>
-        <p>Dans les transports en commun, les <strong>places prioritaires</strong> sont réservées en priorité aux personnes en situation de handicap — visible ou non — ainsi qu'aux personnes âgées, enceintes ou accompagnées de jeunes enfants, selon les règles de chaque réseau. La loi française reconnaît le handicap invisible. Une personne assise sur une place prioritaire n'a pas à raconter son dossier médical aux autres voyageurs.</p>
-      </div>
-      <div class="box words">
-        <h3>🗣️ Au lieu de dire… / Tu peux dire ou faire…</h3>
-        <ul>
-          <li><span class="bad">Soupirer et commenter à voix haute</span> → <span class="good">Demander poliment si tu as vraiment besoin de la place : « Excusez-moi, auriez-vous la possibilité de me laisser cette place ? »</span></li>
-          <li><span class="bad">« Vous êtes jeune, levez-vous ! »</span> → <span class="good">Accepter un refus sans exiger de justification.</span></li>
-          <li><span class="bad">Filmer la scène</span> → <span class="good">Proposer ta propre place à quelqu'un qui semble en difficulté.</span></li>
-        </ul>
-      </div>
+    <div class="box keep">
+      <h3>💡 À retenir</h3>
+      <p>Dans les transports en commun, les <strong>places prioritaires</strong> sont réservées en priorité aux
+      personnes en situation de handicap — <strong>visible ou non</strong> — ainsi qu'aux personnes âgées,
+      enceintes ou accompagnées de jeunes enfants, selon les règles de chaque réseau. La loi française
+      reconnaît le handicap invisible. Une personne assise sur une place prioritaire n'a pas à raconter son
+      dossier médical aux autres voyageurs.</p>
     </div>
-  </section>
+    <div class="box words">
+      <h3>🗣️ Au lieu de dire… / Tu peux dire ou faire…</h3>
+      <ul>
+        <li><span class="bad">Soupirer et commenter à voix haute</span> → <span class="good">Demander poliment si tu as vraiment besoin de la place : « Excusez-moi, auriez-vous la possibilité de me laisser cette place ? »</span></li>
+        <li><span class="bad">« Vous êtes jeune, levez-vous ! »</span> → <span class="good">Accepter un refus sans exiger de justification.</span></li>
+        <li><span class="bad">Filmer la scène</span> → <span class="good">Proposer ta propre place à quelqu'un qui semble en difficulté.</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
 
-  <!-- HISTOIRE 4 -->
-  <section class="story" id="histoire-4" aria-labelledby="titre-4">
-    <div class="story-head">
-      <span class="num" aria-hidden="true">4</span>
-      <h2 id="titre-4">Les aménagements au travail et à l'école<span class="tag">Pro / Scolaire</span></h2>
-      <p>Horaires adaptés, télétravail, absences pour rendez-vous médicaux : au bureau, les aménagements de Sébastien font jaser.</p>
-    </div>
-    <div class="panels">
-      <article class="panel wide">
-        <div class="scene bg-office">
-          <div class="props" aria-hidden="true"><span style="top:8px;left:14px">💻</span><span style="top:10px;right:16px">🕐</span></div>
-          <svg class="char" aria-hidden="true"><use href="#seb"/></svg>
-          <svg class="char" aria-hidden="true"><use href="#person"/></svg>
-        </div>
-        <p class="caption"><strong>La situation.</strong> Sébastien arrive plus tard certains matins et télétravaille deux jours par semaine. Son poste est adapté, officiellement.</p>
-      </article>
-      <article class="panel wide">
-        <div class="scene bg-office">
-          <p class="bubble judge">Encore absent ?! Nous, on n'a pas le droit au télétravail. C'est du favoritisme, ces aménagements !</p>
-          <svg class="char" aria-hidden="true"><use href="#person"/></svg>
-          <svg class="char" aria-hidden="true"><use href="#seb"/></svg>
-        </div>
-        <p class="caption"><strong>Le jugement.</strong> Ce qui est vu comme un avantage est en réalité ce qui lui permet de tenir son poste.</p>
-      </article>
-      <article class="panel">
-        <div class="scene bg-office">
-          <p class="bubble thought hidden-reality">J'échangerais volontiers mes aménagements contre une santé normale. Sans eux, je ne pourrais tout simplement plus travailler.</p>
-          <svg class="char" aria-hidden="true"><use href="#seb"/></svg>
-          <svg class="char small" aria-hidden="true"><use href="#oldy"/></svg>
-        </div>
-        <p class="caption"><strong>À l'intérieur.</strong> La culpabilité d'être « différent », alors qu'il fait déjà tout pour rester dans l'équipe.</p>
-      </article>
-      <article class="panel">
-        <div class="scene bg-office">
-          <p class="bubble say">Ces aménagements viennent d'une reconnaissance officielle, la RQTH. C'est un droit, pas un privilège — comme des lunettes pour voir.</p>
-          <svg class="char" aria-hidden="true"><use href="#seb"/></svg>
-          <svg class="char" aria-hidden="true"><use href="#person"/></svg>
-        </div>
-        <p class="caption"><strong>L'explication.</strong> On ne reproche pas à quelqu'un ses lunettes. Un aménagement, c'est la même idée : compenser pour pouvoir participer.</p>
-      </article>
-      <article class="panel">
-        <div class="scene bg-office">
-          <p class="bubble say">Vu comme ça… En fait, ça te permet de faire le même travail que nous. Pardon pour la remarque.</p>
-          <svg class="char" aria-hidden="true"><use href="#person"/></svg>
-          <svg class="char" aria-hidden="true"><use href="#seb"/></svg>
-          <svg class="char small" aria-hidden="true"><use href="#oldy"/></svg>
-        </div>
-        <p class="caption"><strong>Le retournement.</strong> L'égalité, ce n'est pas traiter tout le monde pareil : c'est donner à chacun ce qu'il lui faut pour avancer.</p>
-      </article>
-    </div>
-    <div class="reveal-row"><button class="reveal" type="button" aria-expanded="false">👁️ Révéler ce qu'on ne voit pas</button></div>
-    <div class="reality">
+<!-- ============ PAGE 9 · HISTOIRE 4 ============ -->
+<section class="page" data-title="Histoire 4 · Les aménagements au travail" aria-labelledby="titre-p9">
+  <p class="page-num">Page 9 · Histoire 4 sur 4</p>
+  <h2 id="titre-p9" tabindex="-1">Les aménagements au travail<span class="tag">Pro / Scolaire</span></h2>
+  <p class="lead">Horaires adaptés, télétravail, absences pour rendez-vous médicaux :
+  au bureau, les aménagements de Sébastien font jaser.</p>
+  <div class="story-grid">
+    <figure class="planche">
+      <img src="images/planche-bureau.webp" width="1200" height="1600" loading="lazy" decoding="async"
+           alt="Planche de bande dessinée : Sébastien travaille à un bureau aménagé pour lui, Oldy à ses côtés, pendant qu'un collègue commente ses horaires adaptés et son télétravail.">
+      <figcaption>Au travail : un poste aménagé, c'est ce qui permet de continuer à travailler.</figcaption>
+    </figure>
+    <ol class="bulles">
+      <li class="bulle situation"><span class="num" aria-hidden="true">1</span>
+        <span class="who">La situation · le narrateur</span>
+        <p>Sébastien arrive plus tard certains matins et télétravaille deux jours par semaine. Son poste est adapté, officiellement.</p></li>
+      <li class="bulle jugement"><span class="num" aria-hidden="true">2</span>
+        <span class="who">Le jugement · un collègue</span>
+        <p class="quote">« Encore absent ?! Nous, on n'a pas le droit au télétravail. C'est du favoritisme, ces aménagements ! »</p>
+        <p class="didascalie">Ce qui est vu comme un avantage est en réalité ce qui lui permet de tenir son poste.</p></li>
+      <li class="bulle pensee"><span class="num" aria-hidden="true">3</span>
+        <span class="who">Pensée intérieure · Sébastien</span>
+        <p class="quote">J'échangerais volontiers mes aménagements contre une santé normale. Sans eux, je ne pourrais tout simplement plus travailler.</p>
+        <p class="didascalie">La culpabilité d'être « différent », alors qu'il fait déjà tout pour rester dans l'équipe.</p></li>
+      <li class="bulle explication"><span class="num" aria-hidden="true">4</span>
+        <span class="who">L'explication · Sébastien</span>
+        <p>« Ces aménagements viennent d'une reconnaissance officielle, la RQTH. C'est un droit, pas un privilège — comme des lunettes pour voir. »</p>
+        <p class="didascalie">On ne reproche pas à quelqu'un ses lunettes. Un aménagement, c'est la même idée : compenser pour pouvoir participer.</p></li>
+      <li class="bulle retournement"><span class="num" aria-hidden="true">5</span>
+        <span class="who">Le retournement · le collègue</span>
+        <p>« Vu comme ça… En fait, ça te permet de faire le même travail que nous. Pardon pour la remarque. »</p>
+        <p class="didascalie">L'égalité, ce n'est pas traiter tout le monde pareil : c'est donner à chacun ce qu'il lui faut pour avancer.</p></li>
+      <li class="bulle oldy"><span class="num" aria-hidden="true">6</span>
+        <span class="who">🐾 Le mot d'Oldy</span>
+        <p class="quote">Un aménagement, ce n'est pas un cadeau : c'est l'outil qui permet de travailler comme les autres. Comme mes pattes, quoi !</p></li>
+    </ol>
+  </div>
+</section>
+
+<!-- ============ PAGE 10 · OLDY EXPLIQUE 4 ============ -->
+<section class="page" data-title="Oldy explique · Histoire 4" aria-labelledby="titre-p10">
+  <p class="page-num">Page 10 · Oldy explique</p>
+  <div class="explain-head"><span class="paw" aria-hidden="true">🐾</span>
+    <h2 id="titre-p10" tabindex="-1">Oldy explique : RQTH et aménagements</h2></div>
+  <div class="boxes">
+    <div class="box unseen wide">
       <h3>💭 Ce qu'on ne voyait pas</h3>
-      <p>Obtenir une reconnaissance et des aménagements, c'est un parcours long : dossiers, certificats médicaux, délais, parfois des refus. Personne ne fait tout ça « pour le confort ». Et à l'école, c'est la même chose pour les élèves : tiers temps, aide humaine, matériel adapté…</p>
+      <p>Obtenir une reconnaissance et des aménagements, c'est un parcours long : dossiers, certificats
+      médicaux, délais, parfois des refus. Personne ne fait tout ça « pour le confort ». Et à l'école, c'est
+      la même chose pour les élèves : tiers temps, aide humaine, matériel adapté…</p>
     </div>
-    <div class="boxes">
-      <div class="box keep">
-        <h3>💡 À retenir</h3>
-        <p>La <strong>RQTH</strong> (reconnaissance de la qualité de travailleur handicapé) est attribuée par la <strong>MDPH</strong>. Elle ouvre droit à des <strong>aménagements raisonnables</strong> du poste de travail : horaires, télétravail, matériel, pauses… L'employeur doit les mettre en place sauf charge disproportionnée. Ces mesures ne sont pas des faveurs : elles compensent un handicap pour permettre de travailler ou d'étudier comme les autres. Le détail de la maladie relève du secret médical : les collègues n'ont pas à le connaître.</p>
-      </div>
-      <div class="box words">
-        <h3>🗣️ Au lieu de dire… / Tu peux dire ou faire…</h3>
-        <ul>
-          <li><span class="bad">« C'est du favoritisme. »</span> → <span class="good">« Je ne connais pas sa situation, ce n'est pas à moi de juger. »</span></li>
-          <li><span class="bad">« Il a quoi, au juste ? »</span> → <span class="good">Ne pas chercher à savoir : c'est sa vie privée.</span></li>
-          <li><span class="bad">Se plaindre à la machine à café</span> → <span class="good">Demander à ton manager, pour toi, ce qui est possible — sans viser ton collègue.</span></li>
-        </ul>
-      </div>
+    <div class="box keep">
+      <h3>💡 À retenir</h3>
+      <p>La <strong>RQTH</strong> (reconnaissance de la qualité de travailleur handicapé) est attribuée par la
+      <strong>MDPH</strong>. Elle ouvre droit à des <strong>aménagements raisonnables</strong> du poste de
+      travail : horaires, télétravail, matériel, pauses… L'employeur doit les mettre en place sauf charge
+      disproportionnée. Ces mesures ne sont pas des faveurs : elles compensent un handicap pour permettre de
+      travailler ou d'étudier comme les autres. Le détail de la maladie relève du
+      <strong>secret médical</strong> : les collègues n'ont pas à le connaître.</p>
     </div>
-  </section>
+    <div class="box words">
+      <h3>🗣️ Au lieu de dire… / Tu peux dire ou faire…</h3>
+      <ul>
+        <li><span class="bad">« C'est du favoritisme. »</span> → <span class="good">« Je ne connais pas sa situation, ce n'est pas à moi de juger. »</span></li>
+        <li><span class="bad">« Il a quoi, au juste ? »</span> → <span class="good">Ne pas chercher à savoir : c'est sa vie privée.</span></li>
+        <li><span class="bad">Se plaindre à la machine à café</span> → <span class="good">Demander à ton manager, pour toi, ce qui est possible — sans viser ton collègue.</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
 
-  <!-- QUIZ -->
-  <section class="quiz" id="quiz" aria-labelledby="titre-quiz">
-    <h2 id="titre-quiz">🧠 À toi de jouer : le petit quiz</h2>
-    <p>Quatre situations, quatre réflexes. Choisis une réponse par question, puis clique sur « Vérifier mes réponses ».</p>
-    <form id="quiz-form">
-      <fieldset data-answer="b">
-        <legend>1. Une personne gare sa voiture sur une place réservée et descend sans fauteuil. Tu…</legend>
-        <label><input type="radio" name="q1" value="a"> Lui demandes de justifier sa maladie.</label>
-        <label><input type="radio" name="q1" value="b"> Regardes si la carte est affichée, puis passes ton chemin.</label>
-        <label><input type="radio" name="q1" value="c"> La photographies pour la dénoncer sur les réseaux.</label>
-        <p class="feedback" aria-live="polite"></p>
-      </fieldset>
-      <fieldset data-answer="c">
-        <legend>2. Dans le bus, un jeune est assis sur une place prioritaire. La bonne attitude ?</legend>
-        <label><input type="radio" name="q2" value="a"> Commenter assez fort pour qu'il entende.</label>
-        <label><input type="radio" name="q2" value="b"> Exiger qu'il se lève : il est jeune.</label>
-        <label><input type="radio" name="q2" value="c"> Si tu as besoin de la place, la demander poliment — et accepter un refus sans justification.</label>
-        <p class="feedback" aria-live="polite"></p>
-      </fieldset>
-      <fieldset data-answer="a">
-        <legend>3. Un collègue bénéficie d'horaires aménagés. C'est…</legend>
-        <label><input type="radio" name="q3" value="a"> Un droit lié à une reconnaissance officielle, comme la RQTH.</label>
-        <label><input type="radio" name="q3" value="b"> Du favoritisme du manager.</label>
-        <label><input type="radio" name="q3" value="c"> Une raison de demander quelle est sa maladie.</label>
-        <p class="feedback" aria-live="polite"></p>
-      </fieldset>
-      <fieldset data-answer="b">
-        <legend>4. Quelqu'un te dit qu'il est malade, mais il a l'air en forme. Tu réponds…</legend>
-        <label><input type="radio" name="q4" value="a"> « T'as pas l'air malade, pourtant. »</label>
-        <label><input type="radio" name="q4" value="b"> « Je te crois. Comment tu te sens aujourd'hui ? »</label>
-        <label><input type="radio" name="q4" value="c"> « C'est sûrement dans ta tête. »</label>
-        <p class="feedback" aria-live="polite"></p>
-      </fieldset>
-      <button class="action" type="submit">✔️ Vérifier mes réponses</button>
-      <p id="quiz-result" aria-live="polite"></p>
-    </form>
-  </section>
+<!-- ============ PAGE 11 · QUIZ ============ -->
+<section class="page quiz" data-title="Quiz final" aria-labelledby="titre-p11">
+  <p class="page-num">Page 11 · Quiz</p>
+  <h2 id="titre-p11" tabindex="-1">🧠 À toi de jouer : le petit quiz</h2>
+  <p class="lead">Quatre situations, quatre réflexes. Choisis une réponse par question,
+  puis clique sur « Vérifier mes réponses ». Oldy compte les points !</p>
+  <form id="quiz-form">
+    <fieldset data-answer="b">
+      <legend>1. Une personne gare sa voiture sur une place réservée et descend sans fauteuil. Tu…</legend>
+      <label><input type="radio" name="q1" value="a"> Lui demandes de justifier sa maladie.</label>
+      <label><input type="radio" name="q1" value="b"> Regardes si la carte est affichée, puis passes ton chemin.</label>
+      <label><input type="radio" name="q1" value="c"> La photographies pour la dénoncer sur les réseaux.</label>
+      <p class="feedback" aria-live="polite"></p>
+      <p class="explanation"><strong>Bonne réponse : b.</strong> La carte de stationnement (CMI) est délivrée par la MDPH après dossier médical. Si elle est affichée, la personne est dans son droit — pas de justification publique à exiger.</p>
+    </fieldset>
+    <fieldset data-answer="c">
+      <legend>2. Dans le bus, un jeune est assis sur une place prioritaire. La bonne attitude ?</legend>
+      <label><input type="radio" name="q2" value="a"> Commenter assez fort pour qu'il entende.</label>
+      <label><input type="radio" name="q2" value="b"> Exiger qu'il se lève : il est jeune.</label>
+      <label><input type="radio" name="q2" value="c"> Si tu as besoin de la place, la demander poliment — et accepter un refus sans justification.</label>
+      <p class="feedback" aria-live="polite"></p>
+      <p class="explanation"><strong>Bonne réponse : c.</strong> On peut être jeune et en situation de handicap. Les places prioritaires sont pour tous les handicaps, visibles ou non. Demander poliment, oui ; exiger des justifications, non.</p>
+    </fieldset>
+    <fieldset data-answer="a">
+      <legend>3. Un collègue bénéficie d'horaires aménagés. C'est…</legend>
+      <label><input type="radio" name="q3" value="a"> Un droit lié à une reconnaissance officielle, comme la RQTH.</label>
+      <label><input type="radio" name="q3" value="b"> Du favoritisme du manager.</label>
+      <label><input type="radio" name="q3" value="c"> Une raison de demander quelle est sa maladie.</label>
+      <p class="feedback" aria-live="polite"></p>
+      <p class="explanation"><strong>Bonne réponse : a.</strong> La RQTH et les aménagements raisonnables sont des droits, pas des faveurs. Et la maladie reste privée : secret médical.</p>
+    </fieldset>
+    <fieldset data-answer="b">
+      <legend>4. Quelqu'un te dit qu'il est malade, mais il a l'air en forme. Tu réponds…</legend>
+      <label><input type="radio" name="q4" value="a"> « T'as pas l'air malade, pourtant. »</label>
+      <label><input type="radio" name="q4" value="b"> « Je te crois. Comment tu te sens aujourd'hui ? »</label>
+      <label><input type="radio" name="q4" value="c"> « C'est sûrement dans ta tête. »</label>
+      <p class="feedback" aria-live="polite"></p>
+      <p class="explanation"><strong>Bonne réponse : b.</strong> Croire la personne et demander comment elle va : c'est simple, et ça change tout.</p>
+    </fieldset>
+    <button class="action" type="submit">✔️ Vérifier mes réponses</button>
+    <p id="quiz-result" aria-live="polite"></p>
+  </form>
+</section>
 
-  <!-- CONCLUSION -->
-  <section class="final" aria-labelledby="titre-final">
-    <svg role="img" aria-label="Oldy, épagneul breton roux et blanc"><use href="#oldy"/></svg>
-    <h2 id="titre-final">Rendons visible l'invisible !</h2>
-    <p>Le handicap invisible touche une très grande partie des personnes en situation de handicap.
-    Avant de juger, rappelle-toi : <strong>tu ne vois qu'une infime partie de la réalité de l'autre.</strong></p>
-    <p class="big">La bienveillance, ça ne coûte rien — et ça change tout. 🐾❤️</p>
-    <div class="actions">
-      <a href="index.html">🏠 Retour à l'accueil</a>
-      <button type="button" id="btn-share">📤 Partager cette page</button>
-      <button type="button" id="btn-print">🖨️ Imprimer</button>
-    </div>
-    <p id="share-msg" aria-live="polite"></p>
-  </section>
+<!-- ============ PAGE 12 · DERNIÈRE PAGE ============ -->
+<section class="page final" data-title="Rendons visible l'invisible !" aria-labelledby="titre-p12">
+  <p class="page-num">Page 12 · Fin de l'album</p>
+  <div class="paw" aria-hidden="true">🐾</div>
+  <h2 id="titre-p12" tabindex="-1">Rendons visible l'invisible !</h2>
+  <p>Le handicap invisible touche une très grande partie des personnes en situation de handicap.
+  Avant de juger, rappelle-toi : <strong>tu ne vois qu'une infime partie de la réalité de l'autre.</strong></p>
+  <p class="big">La bienveillance, ça ne coûte rien — et ça change tout. 🐾❤️</p>
+  <p>Merci d'avoir lu cet album avec Oldy et Sébastien. Si ces histoires t'ont parlé,
+  partage-les autour de toi : chaque regard qui change rend le monde un peu plus doux.</p>
+  <div class="actions">
+    <a href="index.html">🏠 Retour à l'accueil</a>
+    <button type="button" id="btn-share">📤 Partager l'album</button>
+    <button type="button" id="btn-print-final">🖨️ Imprimer</button>
+    <button type="button" data-goto="1">↩ Relire depuis le début</button>
+  </div>
+  <p id="share-msg" aria-live="polite"></p>
+</section>
+
 </main>
+
+<div class="reader-nav">
+  <div class="inner">
+    <button class="nav-btn" type="button" id="btn-prev">← Précédent</button>
+    <span id="nav-counter" aria-hidden="true">1 / 12</span>
+    <button class="nav-btn" type="button" id="btn-next">Suivant →</button>
+  </div>
+</div>
 
 <footer class="site">
   <p>Oldy &amp; Sébastien — Rendons visible l'invisible · <a href="index.html">www.oldyetsebastien.fr</a></p>
 </footer>
 
 <script>
-(function(){
+(function () {
   "use strict";
-  /* Barre de progression de lecture */
-  var bar = document.getElementById("progress");
-  function onScroll(){
-    var h = document.documentElement;
-    var max = h.scrollHeight - h.clientHeight;
-    bar.style.width = (max > 0 ? (h.scrollTop / max) * 100 : 0) + "%";
-  }
-  window.addEventListener("scroll", onScroll, {passive:true});
-  onScroll();
 
-  /* Boutons « Révéler ce qu'on ne voit pas » */
-  document.querySelectorAll(".story").forEach(function(story){
-    var btn = story.querySelector("button.reveal");
-    if(!btn) return;
-    btn.addEventListener("click", function(){
-      var open = story.classList.toggle("revealed");
-      btn.setAttribute("aria-expanded", open ? "true" : "false");
-      btn.textContent = open ? "🙈 Masquer ce qu'on ne voit pas" : "👁️ Révéler ce qu'on ne voit pas";
+  var pages = Array.prototype.slice.call(document.querySelectorAll(".page"));
+  var total = pages.length;
+  var current = 1;
+
+  var counter = document.getElementById("page-counter");
+  var navCounter = document.getElementById("nav-counter");
+  var progress = document.getElementById("progress");
+  var btnPrev = document.getElementById("btn-prev");
+  var btnNext = document.getElementById("btn-next");
+  var btnSommaire = document.getElementById("btn-sommaire");
+  var sommaire = document.getElementById("sommaire");
+  var sommaireList = document.getElementById("sommaire-list");
+
+  /* Hauteur réelle de l'en-tête sticky (barre de progression + planche) */
+  function syncHeaderHeight() {
+    var h = document.querySelector("header.site").offsetHeight;
+    document.documentElement.style.setProperty("--header-h", h + "px");
+  }
+  window.addEventListener("resize", syncHeaderHeight);
+  syncHeaderHeight();
+
+  /* --- Sommaire généré depuis data-title de chaque page --- */
+  var sommaireButtons = pages.map(function (page, i) {
+    var li = document.createElement("li");
+    var btn = document.createElement("button");
+    btn.type = "button";
+    var num = document.createElement("span");
+    num.className = "num";
+    num.textContent = String(i + 1);
+    var label = document.createElement("span");
+    label.textContent = page.getAttribute("data-title") || ("Page " + (i + 1));
+    btn.appendChild(num);
+    btn.appendChild(label);
+    btn.addEventListener("click", function () {
+      closeSommaire();
+      goTo(i + 1, true);
+    });
+    li.appendChild(btn);
+    sommaireList.appendChild(li);
+    return btn;
+  });
+
+  function openSommaire() {
+    sommaire.hidden = false;
+    btnSommaire.setAttribute("aria-expanded", "true");
+  }
+  function closeSommaire() {
+    sommaire.hidden = true;
+    btnSommaire.setAttribute("aria-expanded", "false");
+  }
+  btnSommaire.addEventListener("click", function () {
+    if (sommaire.hidden) { openSommaire(); } else { closeSommaire(); }
+  });
+
+  /* --- Navigation entre pages --- */
+  function goTo(n, focusTitle) {
+    current = Math.max(1, Math.min(total, n));
+    pages.forEach(function (page, i) {
+      page.classList.toggle("active", i === current - 1);
+    });
+    sommaireButtons.forEach(function (btn, i) {
+      if (i === current - 1) { btn.setAttribute("aria-current", "page"); }
+      else { btn.removeAttribute("aria-current"); }
+    });
+    counter.textContent = "Page " + current + " sur " + total;
+    navCounter.textContent = current + " / " + total;
+    progress.style.width = (current / total * 100) + "%";
+    btnPrev.disabled = current === 1;
+    btnNext.disabled = current === total;
+    document.title = pages[current - 1].getAttribute("data-title") +
+      " — Ne juge pas ce que tu ne vois pas | Oldy & Sébastien";
+    if (window.history && history.replaceState) {
+      history.replaceState(null, "", "#page-" + current);
+    }
+    window.scrollTo(0, 0);
+    if (focusTitle) {
+      var title = pages[current - 1].querySelector("h1, h2");
+      if (title) { title.focus({ preventScroll: true }); }
+    }
+  }
+
+  btnPrev.addEventListener("click", function () { goTo(current - 1, true); });
+  btnNext.addEventListener("click", function () { goTo(current + 1, true); });
+
+  document.querySelectorAll("[data-goto]").forEach(function (el) {
+    el.addEventListener("click", function () {
+      goTo(parseInt(el.getAttribute("data-goto"), 10), true);
     });
   });
 
-  /* Quiz */
-  var explanations = [
-    "La carte de stationnement est délivrée par la MDPH après dossier médical. Si elle est affichée, la personne est dans son droit.",
-    "On peut être jeune et en situation de handicap. Demander poliment, oui ; exiger des justifications, non.",
-    "La RQTH et les aménagements raisonnables sont des droits, pas des faveurs. Et la maladie reste privée.",
-    "Croire la personne et demander comment elle va : c'est simple, et ça change tout."
-  ];
-  var form = document.getElementById("quiz-form");
-  form.addEventListener("submit", function(ev){
-    ev.preventDefault();
-    var score = 0, total = 0;
-    form.querySelectorAll("fieldset").forEach(function(fs, i){
-      total++;
-      var chosen = fs.querySelector("input:checked");
-      var fb = fs.querySelector(".feedback");
-      fb.style.display = "block";
-      if(chosen && chosen.value === fs.dataset.answer){
-        score++;
-        fb.className = "feedback ok";
-        fb.textContent = "✅ Bonne réponse ! " + explanations[i];
-      } else {
-        fb.className = "feedback no";
-        fb.textContent = (chosen ? "❌ Pas tout à fait. " : "❌ Tu n'as pas répondu. ") + explanations[i];
-      }
-    });
-    var msg = document.getElementById("quiz-result");
-    if(score === total){
-      msg.textContent = "🏆 " + score + "/" + total + " — Parfait ! Oldy est fier de toi : tu sais regarder au-delà des apparences.";
-    } else if(score >= total / 2){
-      msg.textContent = "👍 " + score + "/" + total + " — Beau parcours ! Relis les histoires pour les points manqués.";
-    } else {
-      msg.textContent = "🐾 " + score + "/" + total + " — Oldy t'invite à relire les 4 histoires et à réessayer.";
+  /* Flèches clavier (sans gêner le quiz ni les champs) */
+  document.addEventListener("keydown", function (ev) {
+    var tag = (ev.target && ev.target.tagName) || "";
+    if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT") { return; }
+    if (ev.key === "ArrowRight") { goTo(current + 1, true); }
+    else if (ev.key === "ArrowLeft") { goTo(current - 1, true); }
+    else if (ev.key === "Escape" && !sommaire.hidden) {
+      closeSommaire();
+      btnSommaire.focus();
     }
   });
 
-  /* Partager / imprimer */
-  var shareBtn = document.getElementById("btn-share");
+  /* Balayage tactile (swipe) */
+  var touchX = null, touchY = null;
+  document.addEventListener("touchstart", function (ev) {
+    var t = ev.changedTouches[0];
+    touchX = t.clientX; touchY = t.clientY;
+  }, { passive: true });
+  document.addEventListener("touchend", function (ev) {
+    if (touchX === null) { return; }
+    var t = ev.changedTouches[0];
+    var dx = t.clientX - touchX;
+    var dy = t.clientY - touchY;
+    touchX = null; touchY = null;
+    if (Math.abs(dx) > 60 && Math.abs(dx) > Math.abs(dy) * 1.6) {
+      if (dx < 0) { goTo(current + 1, false); }
+      else { goTo(current - 1, false); }
+    }
+  }, { passive: true });
+
+  /* Page de départ depuis l'ancre #page-N */
+  var start = 1;
+  var match = /#page-(\d+)/.exec(window.location.hash || "");
+  if (match) { start = parseInt(match[1], 10) || 1; }
+  goTo(start, false);
+
+  /* --- Quiz (réponses b / c / a / b) --- */
+  var form = document.getElementById("quiz-form");
+  form.addEventListener("submit", function (ev) {
+    ev.preventDefault();
+    var score = 0, count = 0;
+    form.querySelectorAll("fieldset").forEach(function (fs) {
+      count++;
+      var chosen = fs.querySelector("input:checked");
+      var fb = fs.querySelector(".feedback");
+      fb.style.display = "block";
+      if (chosen && chosen.value === fs.getAttribute("data-answer")) {
+        score++;
+        fb.className = "feedback ok";
+        fb.textContent = "✅ Bonne réponse !";
+      } else {
+        fb.className = "feedback no";
+        fb.textContent = chosen ? "❌ Pas tout à fait, lis l'explication d'Oldy ci-dessous."
+                                : "❌ Tu n'as pas répondu à cette question.";
+      }
+    });
+    form.closest(".quiz").classList.add("checked");
+    var msg = document.getElementById("quiz-result");
+    if (score === count) {
+      msg.textContent = "🏆 " + score + "/" + count + " — Parfait ! Oldy remue la queue de fierté : tu sais regarder au-delà des apparences. 🐾";
+    } else if (score >= count / 2) {
+      msg.textContent = "👍 " + score + "/" + count + " — Beau parcours ! Oldy te conseille de relire les pages « Oldy explique » des points manqués.";
+    } else {
+      msg.textContent = "🐾 " + score + "/" + count + " — Oldy t'invite à relire les 4 histoires tranquillement, puis à retenter le quiz. Tu vas y arriver !";
+    }
+  });
+
+  /* --- Partager / imprimer --- */
   var shareMsg = document.getElementById("share-msg");
-  shareBtn.addEventListener("click", function(){
-    var data = {title: document.title, text: "Ne juge pas ce que tu ne vois pas — 4 histoires sur le handicap invisible, avec Oldy et Sébastien.", url: window.location.href};
-    if(navigator.share){
-      navigator.share(data).catch(function(){});
-    } else if(navigator.clipboard){
-      navigator.clipboard.writeText(data.url).then(function(){
+  document.getElementById("btn-share").addEventListener("click", function () {
+    var data = {
+      title: "Ne juge pas ce que tu ne vois pas — Oldy & Sébastien",
+      text: "Album BD : 4 histoires sur les jugements et le handicap invisible, avec Oldy et Sébastien.",
+      url: window.location.href.split("#")[0]
+    };
+    if (navigator.share) {
+      navigator.share(data).catch(function () {});
+    } else if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(data.url).then(function () {
         shareMsg.textContent = "✅ Lien copié ! Tu peux le coller où tu veux.";
-      }).catch(function(){
+      }).catch(function () {
         shareMsg.textContent = "Copie ce lien : " + data.url;
       });
     } else {
       shareMsg.textContent = "Copie ce lien : " + data.url;
     }
   });
-  document.getElementById("btn-print").addEventListener("click", function(){ window.print(); });
+  function printAlbum() { window.print(); }
+  document.getElementById("btn-print-top").addEventListener("click", printAlbum);
+  document.getElementById("btn-print-final").addEventListener("click", printAlbum);
 })();
 </script>
 </body>
