@@ -402,6 +402,68 @@ Ton navigateur ne supporte pas la lecture audio.
   <img src="oldy-animation.gif" alt="Oldy et Sébastien, rendons visible l'invisible" style="width:100%;max-width:438px;height:auto;">
 </div>
 
+
+<!-- ACTUALITÉS (Pages CMS : data/actualites.json) -->
+<section id="actualites" style="display:none;background:#fefae0;">
+<div class="container">
+<div class="label">📰 Actualités</div>
+<h2>Les dernières nouvelles</h2>
+<div id="actualites-liste" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:20px;margin-top:28px;"></div>
+</div>
+</section>
+<script>
+(function () {
+  fetch('data/actualites.json')
+    .then(function (reponse) {
+      if (!reponse.ok) { throw new Error('actualites indisponibles'); }
+      return reponse.json();
+    })
+    .then(function (donnees) {
+      if (!Array.isArray(donnees)) { return; }
+      var actualites = donnees.filter(function (actu) {
+        return actu && actu.publie !== false && actu.titre;
+      });
+      actualites.sort(function (a, b) {
+        return new Date(b.date || 0) - new Date(a.date || 0);
+      });
+      if (actualites.length === 0) { return; }
+      var liste = document.getElementById('actualites-liste');
+      actualites.forEach(function (actu) {
+        var carte = document.createElement('article');
+        carte.className = 'card';
+        if (actu.image) {
+          var image = document.createElement('img');
+          image.src = actu.image;
+          image.alt = actu.titre;
+          image.loading = 'lazy';
+          image.style.cssText = 'width:100%;border-radius:12px;margin-bottom:14px;display:block;';
+          carte.appendChild(image);
+        }
+        if (actu.date) {
+          var date = document.createElement('p');
+          var d = new Date(actu.date);
+          date.textContent = isNaN(d.getTime()) ? actu.date : d.toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
+          date.style.cssText = 'font-size:12px;font-weight:800;color:#2d6a4f;text-transform:uppercase;letter-spacing:0.5px;margin-bottom:6px;';
+          carte.appendChild(date);
+        }
+        var titre = document.createElement('h3');
+        titre.textContent = actu.titre;
+        titre.style.cssText = 'font-size:18px;font-weight:900;margin-bottom:8px;';
+        carte.appendChild(titre);
+        if (actu.texte) {
+          var texte = document.createElement('p');
+          texte.textContent = actu.texte;
+          texte.style.cssText = 'font-size:14px;color:#4a5c4a;line-height:1.7;white-space:pre-line;';
+          carte.appendChild(texte);
+        }
+        liste.appendChild(carte);
+      });
+      document.getElementById('actualites').style.display = '';
+    })
+    .catch(function () { /* Pas d'actualités : la section reste masquée. */ });
+})();
+</script>
+
 <!-- ═══════════════════════════════════════════════════════
      LIVRET HANDICAP INVISIBLE — NOUVELLE SECTION
 ═══════════════════════════════════════════════════════ -->
